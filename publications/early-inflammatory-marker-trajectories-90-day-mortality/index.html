@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<!-- Made by tools/build_papers.py from paper.md + paper.json in this folder. Edit those, not this file. -->
+<html lang="en">
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Septic shock: which blood markers matter when they disagree? | ACML</title>
+      <meta name="description" content="Doctors follow several routine blood markers to judge whether a patient with septic shock is recovering, but the markers do not always improve together. In…">
+      <meta name="author" content="Yonatan Gargi, Teddy Lazebnik, Amir Cohen, Ori Levi, Dorit Stein, Dor Cohen, Jacob Vine, Hamutal S. Taube, Eran Segal">
+      <link rel="canonical" href="https://acml.teddylazebnik.com/publications/early-inflammatory-marker-trajectories-90-day-mortality/">
+      <meta name="citation_title" content="Early Inflammatory-Marker Trajectories and 90-Day Mortality in Septic Shock: A Landmark Analysis of CRP, WBC, NLR, and Nucleated Red Blood Cells">
+      <meta name="citation_author" content="Yonatan Gargi">
+      <meta name="citation_author_institution" content="Departments of Anesthesiology and Intensive Care, Sheba Medical Center, Ramat Gan, Israel">
+      <meta name="citation_author" content="Teddy Lazebnik">
+      <meta name="citation_author_institution" content="Department of Information Systems, University of Haifa, Haifa, Israel">
+      <meta name="citation_author_institution" content="Department of Computing, Jönköping University, Jönköping, Sweden">
+      <meta name="citation_author" content="Amir Cohen">
+      <meta name="citation_author_institution" content="Department of Intensive Care, Sheba Medical Center, Ramat Gan, Israel">
+      <meta name="citation_author" content="Ori Levi">
+      <meta name="citation_author_institution" content="Departments of Anesthesiology and Intensive Care, Sheba Medical Center, Ramat Gan, Israel">
+      <meta name="citation_author" content="Dorit Stein">
+      <meta name="citation_author_institution" content="Departments of Nutrition and Intensive Care, Sheba Medical Center, Ramat Gan, Israel">
+      <meta name="citation_author" content="Dor Cohen">
+      <meta name="citation_author_institution" content="Department of Intensive Care, Sheba Medical Center, Ramat Gan, Israel">
+      <meta name="citation_author" content="Jacob Vine">
+      <meta name="citation_author_institution" content="Department of Intensive Care, Sheba Medical Center, Ramat Gan, Israel">
+      <meta name="citation_author" content="Hamutal S. Taube">
+      <meta name="citation_author_institution" content="Department of Intensive Care, Sheba Medical Center, Ramat Gan, Israel">
+      <meta name="citation_author" content="Eran Segal">
+      <meta name="citation_author_institution" content="Department of Intensive Care, Sheba Medical Center, Ramat Gan, Israel">
+      <meta name="citation_publication_date" content="2026">
+      <meta name="citation_journal_title" content="Critical Care Research and Practice">
+      <meta name="citation_volume" content="2026">
+      <meta name="citation_firstpage" content="9570588">
+      <meta name="citation_doi" content="10.1155/ccrp/9570588">
+      <meta name="citation_pdf_url" content="https://teddylazebnik.com/files/icu_sheba.pdf">
+      <meta name="citation_abstract_html_url" content="https://acml.teddylazebnik.com/publications/early-inflammatory-marker-trajectories-90-day-mortality/">
+      <meta name="citation_fulltext_html_url" content="https://acml.teddylazebnik.com/publications/early-inflammatory-marker-trajectories-90-day-mortality/">
+      <meta name="citation_keywords" content="90-day mortality; C-reactive protein; landmark analysis; neutrophil-to-lymphocyte ratio; nucleated red blood cells; septic shock; trajectories">
+      <meta name="citation_language" content="en">
+      <meta property="og:type" content="article">
+      <meta property="og:site_name" content="Applied Computational Mathematics Laboratory">
+      <meta property="og:title" content="Septic shock: which blood markers matter when they disagree?">
+      <meta property="og:description" content="Doctors follow several routine blood markers to judge whether a patient with septic shock is recovering, but the markers do not always improve together. In…">
+      <meta property="og:url" content="https://acml.teddylazebnik.com/publications/early-inflammatory-marker-trajectories-90-day-mortality/">
+      <meta property="og:image" content="https://acml.teddylazebnik.com/publications/early-inflammatory-marker-trajectories-90-day-mortality/figures/share-fig-2.jpg">
+      <meta name="twitter:card" content="summary_large_image">
+      <meta name="twitter:title" content="Septic shock: which blood markers matter when they disagree?">
+      <meta name="twitter:description" content="Doctors follow several routine blood markers to judge whether a patient with septic shock is recovering, but the markers do not always improve together. In…">
+      <meta name="twitter:image" content="https://acml.teddylazebnik.com/publications/early-inflammatory-marker-trajectories-90-day-mortality/figures/share-fig-2.jpg">
+      <link href="/img/favicon.ico" rel="icon" type="image/x-icon">
+      <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Early Inflammatory-Marker Trajectories and 90-Day Mortality in Septic Shock: A Landmark Analysis of CRP, WBC…",
+  "name": "Early Inflammatory-Marker Trajectories and 90-Day Mortality in Septic Shock: A Landmark Analysis of CRP, WBC, NLR, and Nucleated Red Blood Cells",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Yonatan Gargi",
+      "affiliation": [
+        {
+          "@type": "Organization",
+          "name": "Departments of Anesthesiology and Intensive Care, Sheba Medical Center, Ramat Gan, Israel"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "name": "Teddy Lazebnik",
+      "affiliation": [
+        {
+          "@type": "Organization",
+          "name": "Department of Information Systems, University of Haifa, Haifa, Israel"
+        },
+        {
+          "@type": "Organization",
+          "name": "Department of Computing, Jönköping University, Jönköping, Sweden"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "name": "Amir Cohen",
+      "affiliation": [
+        {
+          "@type": "Organization",
+          "name": "Department of Intensive Care, Sheba Medical Center, Ramat Gan, Israel"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "name": "Ori Levi",
+      "affiliation": [
+        {
+          "@type": "Organization",
+          "name": "Departments of Anesthesiology and Intensive Care, Sheba Medical Center, Ramat Gan, Israel"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "name": "Dorit Stein",
+      "affiliation": [
+        {
+          "@type": "Organization",
+          "name": "Departments of Nutrition and Intensive Care, Sheba Medical Center, Ramat Gan, Israel"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "name": "Dor Cohen",
+      "affiliation": [
+        {
+          "@type": "Organization",
+          "name": "Department of Intensive Care, Sheba Medical Center, Ramat Gan, Israel"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "name": "Jacob Vine",
+      "affiliation": [
+        {
+          "@type": "Organization",
+          "name": "Department of Intensive Care, Sheba Medical Center, Ramat Gan, Israel"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "name": "Hamutal S. Taube",
+      "affiliation": [
+        {
+          "@type": "Organization",
+          "name": "Department of Intensive Care, Sheba Medical Center, Ramat Gan, Israel"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "name": "Eran Segal",
+      "affiliation": [
+        {
+          "@type": "Organization",
+          "name": "Department of Intensive Care, Sheba Medical Center, Ramat Gan, Israel"
+        }
+      ]
+    }
+  ],
+  "datePublished": "2026",
+  "url": "https://acml.teddylazebnik.com/publications/early-inflammatory-marker-trajectories-90-day-mortality/",
+  "mainEntityOfPage": "https://acml.teddylazebnik.com/publications/early-inflammatory-marker-trajectories-90-day-mortality/",
+  "abstract": "Background. Serial inflammatory markers are routinely used to reassess patients with septic shock, but different markers may improve discordantly. We evaluated whether early trajectories of white blood cell (WBC) count, C-reactive protein (CRP), neutrophil-to-lymphocyte ratio (NLR), and nucleated red blood cells (nRBC) provide clinically interpretable risk stratification during the first ICU days. Methods. We performed a retrospective single-center cohort study of adult ICU stays with operational septic shock at Sheba Medical Center between 2012 and 2026. Landmark analyses were performed at ICU days 3, 4, and 5 among patients alive and still in the ICU. Baseline marker extrema were defined within the first 0–48 h. Landmark values were selected as the nearest measurement within ±0.75 days, with ±1.25 days assessed in sensitivity analysis. For CRP, NLR, and nRBC, improvement was defined as any decrease from the 0- to 48-h peak; WBC improvement was defined as movement toward the physiologic range while avoiding leukopenia. The primary outcome was 90-day mortality. Incremental prognostic contribution beyond baseline covariates was evaluated using likelihood-ratio testing and bootstrap ΔAUROC. Results. The cohort included 1907 ICU stays, with 981 deaths within 90 days. Landmark risk sets included 1365, 1223, and 1104 patients at Days 3, 4, and 5, respectively. Marker completeness within the ICU risk set was high, with missingness of at least one marker in only 5.2%, 4.4%, and 5.1% at Days 3–5. Ninety-day mortality decreased stepwise as the number of improving markers increased. At Day 3, mortality was 85.7% among patients with no improving markers and 40.0% among those with all four markers improving. Discordance patterns were clinically informative: mortality remained elevated when nRBC failed to improve despite improvement in WBC, CRP, and NLR, whereas isolated CRP improvement with nonimprovement of the other markers was not reassuring. In incremental models, nRBC provided the largest discrimination gain at Days 3 and 4 (ΔAUROC 0.040 and 0.044, respectively) and remained strongly informative at Day 5 (ΔAUROC 0.044). CRP contribution increased from ΔAUROC 0.016 at Day 3 to 0.044 at Day 5, where it was comparable to that of nRBC. Conclusions. In septic shock, early multimarker inflammatory trajectories provide clinically interpretable prognostic information during ICU days 3–5. Persistent nRBC nonimprovement identifies residual risk even when conventional inflammatory markers improve, while isolated CRP improvement should not be interpreted as reassuring. Accurate landmark risk-set definition is essential when evaluating serial ICU biomarkers.",
+  "description": "Doctors follow several routine blood markers to judge whether a patient with septic shock is recovering, but the markers do not always improve together. In…",
+  "image": "https://acml.teddylazebnik.com/publications/early-inflammatory-marker-trajectories-90-day-mortality/figures/share-fig-2.jpg",
+  "keywords": "90-day mortality, C-reactive protein, landmark analysis, neutrophil-to-lymphocyte ratio, nucleated red blood cells, septic shock, trajectories",
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "DOI",
+    "value": "10.1155/ccrp/9570588"
+  },
+  "sameAs": "https://doi.org/10.1155/ccrp/9570588",
+  "isPartOf": {
+    "@type": "PublicationIssue",
+    "issueNumber": "",
+    "isPartOf": {
+      "@type": "PublicationVolume",
+      "volumeNumber": "2026",
+      "isPartOf": {
+        "@type": "Periodical",
+        "name": "Critical Care Research and Practice"
+      }
+    }
+  },
+  "about": "Machine Learning",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://teddylazebnik.com/files/icu_sheba.pdf",
+    "encodingFormat": "application/pdf"
+  }
+}
+      </script>
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+      <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+      <link href="/css/styles.css" rel="stylesheet">
+      <link href="/css/videos.css" rel="stylesheet">
+      <link href="/css/tailwind.css" rel="stylesheet">
+      <link href="/css/paper.css" rel="stylesheet">
+      
+   </head>
+   <body class="bg-gray-50 font-['Inter']">
+
+  <!-- Navbar -->
+  <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 bg-transparent backdrop-blur-md border-b border-gray-100/30">
+    <div class="max-w-7xl mx-auto px-6 flex justify-between items-center h-20">
+      <div class="flex items-center gap-2">
+        <a href="/" aria-label="ACML home"><img src="/img/logo.png" alt="Applied Computational Mathematics Laboratory logo" width="100" height="58"></a>
+      </div>
+      <div class="hidden md:flex items-center">
+        <div class="flex space-x-1 bg-gray-50 rounded-full p-1 mr-6">
+          <a href="/" class="nav-link px-6 py-2 rounded-full text-gray-700 hover:text-primary transition font-medium text-sm">Home</a>
+          <a href="/team.html" class="nav-link px-6 py-2 rounded-full text-gray-700 hover:text-primary transition font-medium text-sm">Our Team</a>
+          <a href="/projects.html" class="nav-link px-6 py-2 rounded-full text-gray-700 hover:text-primary transition font-medium text-sm">Projects</a>
+          <a href="/publications.html" class="nav-link px-6 py-2 rounded-full text-primary transition font-medium text-sm">Publications</a>
+          <a href="/tools.html" class="nav-link px-6 py-2 rounded-full text-gray-700 hover:text-primary transition font-medium text-sm">Tools</a>
+          <a href="/courses.html" class="nav-link px-6 py-2 rounded-full text-gray-700 hover:text-primary transition font-medium text-sm">Courses</a>
+        </div>
+        <a href="/#contact" class="bg-primary text-white px-6 py-2 rounded-full hover:bg-primary/90 transition font-medium text-sm">Contact Us</a>
+      </div>
+      <button id="menu-btn" class="md:hidden w-10 h-10 flex items-center justify-center bg-gray-50 rounded-lg hover:bg-gray-100" aria-label="Open menu">
+        <i class="ri-menu-line text-xl"></i>
+      </button>
+    </div>
+    <div id="mobile-menu" class="max-h-0 overflow-hidden md:hidden bg-white border-t border-gray-200 transition-all duration-500 ease-in-out">
+      <a href="/" class="block px-6 py-3 text-gray-700 hover:text-primary">Home</a>
+      <a href="/team.html" class="block px-6 py-3 text-gray-700 hover:text-primary">Our Team</a>
+      <a href="/projects.html" class="block px-6 py-3 text-gray-700 hover:text-primary">Projects</a>
+      <a href="/publications.html" class="block px-6 py-3 text-gray-700 hover:text-primary">Publications</a>
+      <a href="/tools.html" class="block px-6 py-3 text-gray-700 hover:text-primary">Tools</a>
+      <a href="/courses.html" class="block px-6 py-3 text-gray-700 hover:text-primary">Courses</a>
+      <a href="/#contact" class="block px-6 py-3 m-4 bg-primary text-white rounded-md text-center hover:bg-primary/90">Contact Us</a>
+    </div>
+  </nav>
+  <div class="h-20"></div>
+
+  <main class="paper-page">
+    <header class="paper-hero">
+      <div class="paper-wrap">
+        <nav class="paper-crumbs" aria-label="Breadcrumb">
+          <a href="/publications.html">Publications</a><i class="ri-arrow-right-s-line" aria-hidden="true"></i><span data-pagefind-filter="Topic">Machine Learning</span>
+        </nav>
+        <p class="paper-kicker"><span class="oa-badge"><i class="ri-lock-unlock-line" aria-hidden="true"></i>Open access</span><span><em>Critical Care Research and Practice</em> · 2026</span></p>
+        <h1 class="paper-title is-long" data-pagefind-meta="title" data-pagefind-filter="Year:2026">Early Inflammatory-Marker Trajectories and 90-Day Mortality in Septic Shock: A Landmark Analysis of CRP, WBC, NLR, and Nucleated Red Blood Cells</h1>
+        <p class="paper-authors"><span class="author">Yonatan Gargi<sup>1</sup></span>, <span class="author"><a class="is-lab" href="/team.html" title="ACML team member">Teddy Lazebnik</a><sup>2,3</sup><span class="corr" title="Corresponding author">*</span></span>, <span class="author">Amir Cohen<sup>4</sup></span>, <span class="author">Ori Levi<sup>1</sup></span>, <span class="author">Dorit Stein<sup>5</sup></span>, <span class="author">Dor Cohen<sup>4</sup></span>, <span class="author">Jacob Vine<sup>4</sup></span>, <span class="author">Hamutal S. Taube<sup>4</sup></span>, <span class="author">Eran Segal<sup>4</sup></span></p>
+        <details class="paper-affils"><summary>Affiliations</summary><ol><li value="1">Departments of Anesthesiology and Intensive Care, Sheba Medical Center, Ramat Gan, Israel</li><li value="2">Department of Information Systems, University of Haifa, Haifa, Israel</li><li value="3">Department of Computing, Jönköping University, Jönköping, Sweden</li><li value="4">Department of Intensive Care, Sheba Medical Center, Ramat Gan, Israel</li><li value="5">Departments of Nutrition and Intensive Care, Sheba Medical Center, Ramat Gan, Israel</li></ol></details>
+        <div class="paper-actions">
+          <a class="paper-btn paper-btn-primary" href="https://teddylazebnik.com/files/icu_sheba.pdf" target="_blank" rel="noopener"><i class="ri-file-pdf-2-line" aria-hidden="true"></i>Download PDF</a>
+          <a class="paper-btn" href="#abstract"><i class="ri-article-line" aria-hidden="true"></i>Read the paper</a>
+          <a class="paper-btn" href="#video"><i class="ri-play-circle-line" aria-hidden="true"></i>Video</a>
+          <button type="button" class="paper-btn" data-dialog="cite-dialog"><i class="ri-double-quotes-l" aria-hidden="true"></i>Cite</button>
+          <a class="paper-btn" href="https://doi.org/10.1155/ccrp/9570588" target="_blank" rel="noopener"><i class="ri-external-link-line" aria-hidden="true"></i>Journal page</a>
+          <button type="button" class="paper-btn paper-btn-quiet" id="share-btn"><i class="ri-share-line" aria-hidden="true"></i><span>Share</span></button>
+        </div>
+        <div class="lab-authors"><span class="lab-authors-label">ACML authors</span><a class="lab-chip" href="/team.html"><img src="/img/lab/teddy.webp" alt="" width="32" height="32" loading="lazy"><span><strong>Teddy Lazebnik</strong><small>PI</small></span></a></div>
+      </div>
+    </header>
+
+    <section class="paper-glance" aria-labelledby="glance-title" data-pagefind-body><div class="paper-wrap"><div class="glance-card"><div class="glance-text"><h2 id="glance-title" class="glance-label"><i class="ri-lightbulb-flash-line" aria-hidden="true"></i>The paper at a glance</h2><p class="glance-summary">Doctors follow several routine blood markers to judge whether a patient with septic shock is recovering, but the markers do not always improve together. In 1,907 septic shock ICU stays at Sheba Medical Center (2012–2026), we checked at ICU days 3, 4 and 5 whether the white blood cell count (WBC), C-reactive protein (CRP), the neutrophil-to-lymphocyte ratio (NLR) and nucleated red blood cells (nRBC) had improved since the first 48 hours, and related this to death within 90 days. Mortality fell step by step as more markers improved: at Day 3, from 85.7% with none improving (7 patients) to 40.0% with all four improving. When markers disagreed, it mattered which one: if only CRP improved, 70.0% died within 90 days, and if every marker except nRBC improved, mortality stayed at 53%. nRBC added the most prognostic information at Days 3 and 4. The study is retrospective and from one hospital, so the patterns are descriptive, not a decision rule.</p><div class=glance-stats><div class="stat"><span class="stat-value">1,907</span><span class="stat-label">septic shock ICU stays (Sheba Medical Center, 2012–2026)</span></div><div class="stat"><span class="stat-value">85.7% → 40.0%</span><span class="stat-label">90-day mortality at Day 3, no markers vs all four markers improving</span></div><div class="stat"><span class="stat-value">70.0%</span><span class="stat-label">90-day mortality at Day 3 when only CRP improved</span></div><div class="stat"><span class="stat-value">0.040</span><span class="stat-label">ΔAUROC from nRBC at Day 3, the largest of the four markers</span></div></div><h3 class=glance-sub>Key findings</h3><ul class=glance-findings><li>We studied 1,907 adult ICU stays with septic shock (a sepsis diagnosis, a norepinephrine infusion and lactate above 2 mmol/L within 24 hours) at Sheba Medical Center, 2012–2026; 981 (51.4%) ended in death within 90 days, and 1,365, 1,223 and 1,104 patients were still alive in the ICU at Days 3, 4 and 5.</li><li>Ninety-day mortality fell stepwise as more of the four markers improved: at Day 3, from 85.7% with none improving (n = 7) to 40.0% with all four improving (n = 545), with similar gradients at Days 4 and 5.</li><li>Isolated CRP improvement was not reassuring: when CRP improved but WBC, NLR and nRBC did not, 90-day mortality was 70.0% at Day 3 and 74.4% at Day 4.</li><li>When WBC, CRP and NLR improved but nRBC did not, mortality stayed elevated (53% at Day 3, 51.2% at Day 5), compared with 40.0% when all four improved at Day 3.</li><li>Added to baseline covariates (age, Day 1 SOFA score, peak lactate and corticosteroid exposure), nRBC gave the largest discrimination gain at Days 3 and 4 (ΔAUROC 0.040 and 0.044); the gain from CRP rose from 0.016 at Day 3 to 0.044 at Day 5, WBC added less and NLR little.</li><li>The patterns held with stricter improvement thresholds, a wider timing window and 28-day mortality. The study is retrospective and single-centre, spans a change of laboratory analyzers in 2019, and some groups are small; the Day 3 framework is descriptive, not a validated decision algorithm.</li></ul></div><figure class="glance-figure"><a href="#fig-2"><img src="figures/fig-2.webp" width="1318" height="1716" alt="FIGURE 2 | Mortality by number of improving markers at each landmark and key discordant phenotypes. Mortality gradients by inflammatory-marker improvement and high-risk discordance patterns (ICU days 3–5). (a) Ninety-day mortality (points) with 95% binomial confidence intervals (error bars) plotted against the number of improving markers (0–4) at the Day 3, Day 4, and Day 5 landmarks. For CRP, NLR, and nRBC, improvement was defined as a decrease from the 0- to 48-h peak, with stable zero values (0 ⟶ 0) classified as favorable and grouped with improvement; WBC improvement was defined as movement toward the physiologic range (4–11 × 109/L) while avoiding leukopenia (9/L). The table below the plot shows the number of complete-case patients in each category for each landmark. (b) Focused discordance phenotypes at each landmark showing 90-day mortality (points) with 95% confidence intervals (horizontal bars). “Aligned (all improving)” denotes improvement in all four markers. “Discordant (nRBC not improving)” denotes lack of nRBC improvement despite improvement in the other markers, and “discordant (CRP only improving)” denotes isolated CRP improvement with nonimprovement of the remaining markers. Sample sizes for each phenotype are shown on the right."></a><figcaption><strong>FIGURE 2</strong> | Mortality by number of improving markers at each landmark and key discordant phenotypes. Mortality gradients by inflammatory-marker improvement and high-risk discordance patterns (ICU days 3–5). (a) Ninety-day mortality (points) with 95% binomial confidence intervals (error bars) plotted against the number of improving markers (0–4) at the Day 3, Day 4, and Day 5 landmarks. For CRP, NLR, and nRBC, improvement was defined as a decrease from the 0- to 48-h peak, with stable zero values (0 ⟶ 0) classified as favorable and grouped with improvement; WBC improvement was defined as movement toward the physiologic range (4–11 × 10<sup><a href="#ref-9">9</a></sup>/L) while avoiding leukopenia (< 4 × 10<sup>9</sup>/L). The table below the plot shows the number of complete-case patients in each category for each landmark. (b) Focused discordance phenotypes at each landmark showing 90-day mortality (points) with 95% confidence intervals (horizontal bars). “Aligned (all improving)” denotes improvement in all four markers. “Discordant (nRBC not improving)” denotes lack of nRBC improvement despite improvement in the other markers, and “discordant (CRP only improving)” denotes isolated CRP improvement with nonimprovement of the remaining markers. Sample sizes for each phenotype are shown on the right. <a href="#fig-2">See it in the paper</a></figcaption></figure></div></div></section>
+
+    <div class="paper-wrap paper-layout">
+      <aside class="paper-aside">
+        <form class="paper-search" action="/publications.html" method="get" role="search">
+          <label for="paper-q" class="aside-title">Search all our papers</label>
+          <div class="paper-search-box"><i class="ri-search-line" aria-hidden="true"></i><input id="paper-q" name="q" type="search" placeholder="e.g. Thompson sampling" autocomplete="off"></div>
+        </form>
+        <nav class="paper-toc" aria-label="On this page">
+          <p class="aside-title">On this page</p>
+          <ol>
+<li><a href="#abstract">Abstract</a></li>
+<li><a href="#video">Video</a></li>
+<li><a href="#1-background">1 | Background</a></li>
+<li><a href="#2-methods">2 | Methods</a></li><li class="toc-sub"><a href="#21-study-design-setting-and-eligibility">2.1 | Study Design, Setting, and Eligibility</a></li><li class="toc-sub"><a href="#22-ethics-and-registration">2.2 | Ethics and Registration</a></li><li class="toc-sub"><a href="#23-cohort-and-time-anchoring">2.3 | Cohort and Time Anchoring</a></li><li class="toc-sub"><a href="#24-landmark-value-selection">2.4 | Landmark Value Selection</a></li><li class="toc-sub"><a href="#25-markers-and-derived-variables">2.5 | Markers and Derived Variables</a></li><li class="toc-sub"><a href="#26-laboratory-measurements">2.6 | Laboratory Measurements</a></li><li class="toc-sub"><a href="#27-binary-direction-definition">2.7 | Binary Direction Definition</a></li><li class="toc-sub"><a href="#28-sensitivity-thresholds">2.8 | Sensitivity Thresholds</a></li><li class="toc-sub"><a href="#29-trajectory-summaries">2.9 | Trajectory Summaries</a></li><li class="toc-sub"><a href="#210-outcomes">2.10 | Outcomes</a></li><li class="toc-sub"><a href="#211-statistical-analysis">2.11 | Statistical Analysis</a></li>
+<li><a href="#3-results">3 | Results</a></li>
+<li><a href="#4-discussion">4 | Discussion</a></li>
+<li><a href="#5-conclusions">5 | Conclusions</a></li><li class="toc-sub"><a href="#author-contributions">Author Contributions</a></li><li class="toc-sub"><a href="#acknowledgments">Acknowledgments</a></li><li class="toc-sub"><a href="#funding">Funding</a></li><li class="toc-sub"><a href="#disclosure">Disclosure</a></li><li class="toc-sub"><a href="#ethics-statement">Ethics Statement</a></li><li class="toc-sub"><a href="#consent">Consent</a></li><li class="toc-sub"><a href="#conflicts-of-interest">Conflicts of Interest</a></li><li class="toc-sub"><a href="#data-availability-statement">Data Availability Statement</a></li><li class="toc-sub"><a href="#supporting-information">Supporting Information</a></li>
+<li><a href="#article-notes">Article notes</a></li>
+<li><a href="#references">References</a></li>
+          </ol>
+        </nav>
+        <div class="paper-info">
+          <p class="aside-title">Article information</p>
+          <dl><div><dt>Journal</dt><dd>Critical Care Research and Practice 2026: 9570588</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>DOI</dt><dd><a href="https://doi.org/10.1155/ccrp/9570588" target="_blank" rel="noopener">10.1155/ccrp/9570588</a></dd></div><div><dt>Licence</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">CC BY</a></dd></div></dl>
+        </div>
+      </aside>
+
+      <article class="paper-body" id="full-text" data-pagefind-body>
+        <details class="paper-toc-mobile" data-pagefind-ignore>
+          <summary>On this page</summary>
+          <ol>
+<li><a href="#abstract">Abstract</a></li>
+<li><a href="#video">Video</a></li>
+<li><a href="#1-background">1 | Background</a></li>
+<li><a href="#2-methods">2 | Methods</a></li><li class="toc-sub"><a href="#21-study-design-setting-and-eligibility">2.1 | Study Design, Setting, and Eligibility</a></li><li class="toc-sub"><a href="#22-ethics-and-registration">2.2 | Ethics and Registration</a></li><li class="toc-sub"><a href="#23-cohort-and-time-anchoring">2.3 | Cohort and Time Anchoring</a></li><li class="toc-sub"><a href="#24-landmark-value-selection">2.4 | Landmark Value Selection</a></li><li class="toc-sub"><a href="#25-markers-and-derived-variables">2.5 | Markers and Derived Variables</a></li><li class="toc-sub"><a href="#26-laboratory-measurements">2.6 | Laboratory Measurements</a></li><li class="toc-sub"><a href="#27-binary-direction-definition">2.7 | Binary Direction Definition</a></li><li class="toc-sub"><a href="#28-sensitivity-thresholds">2.8 | Sensitivity Thresholds</a></li><li class="toc-sub"><a href="#29-trajectory-summaries">2.9 | Trajectory Summaries</a></li><li class="toc-sub"><a href="#210-outcomes">2.10 | Outcomes</a></li><li class="toc-sub"><a href="#211-statistical-analysis">2.11 | Statistical Analysis</a></li>
+<li><a href="#3-results">3 | Results</a></li>
+<li><a href="#4-discussion">4 | Discussion</a></li>
+<li><a href="#5-conclusions">5 | Conclusions</a></li><li class="toc-sub"><a href="#author-contributions">Author Contributions</a></li><li class="toc-sub"><a href="#acknowledgments">Acknowledgments</a></li><li class="toc-sub"><a href="#funding">Funding</a></li><li class="toc-sub"><a href="#disclosure">Disclosure</a></li><li class="toc-sub"><a href="#ethics-statement">Ethics Statement</a></li><li class="toc-sub"><a href="#consent">Consent</a></li><li class="toc-sub"><a href="#conflicts-of-interest">Conflicts of Interest</a></li><li class="toc-sub"><a href="#data-availability-statement">Data Availability Statement</a></li><li class="toc-sub"><a href="#supporting-information">Supporting Information</a></li>
+<li><a href="#article-notes">Article notes</a></li>
+<li><a href="#references">References</a></li>
+          </ol>
+        </details>
+        <section id="abstract" class="paper-abstract">
+          <h2 id="abstract-heading">Abstract</h2>
+          <p>Background. Serial inflammatory markers are routinely used to reassess patients with septic shock, but different markers may improve discordantly. We evaluated whether early trajectories of white blood cell (WBC) count, C-reactive protein (CRP), neutrophil-to-lymphocyte ratio (NLR), and nucleated red blood cells (nRBC) provide clinically interpretable risk stratification during the first ICU days. Methods. We performed a retrospective single-center cohort study of adult ICU stays with operational septic shock at Sheba Medical Center between 2012 and 2026. Landmark analyses were performed at ICU days 3, 4, and 5 among patients alive and still in the ICU. Baseline marker extrema were defined within the first 0–48 h. Landmark values were selected as the nearest measurement within ±0.75 days, with ±1.25 days assessed in sensitivity analysis. For CRP, NLR, and nRBC, improvement was defined as any decrease from the 0- to 48-h peak; WBC improvement was defined as movement toward the physiologic range while avoiding leukopenia. The primary outcome was 90-day mortality. Incremental prognostic contribution beyond baseline covariates was evaluated using likelihood-ratio testing and bootstrap ΔAUROC. Results. The cohort included 1907 ICU stays, with 981 deaths within 90 days. Landmark risk sets included 1365, 1223, and 1104 patients at Days 3, 4, and 5, respectively. Marker completeness within the ICU risk set was high, with missingness of at least one marker in only 5.2%, 4.4%, and 5.1% at Days 3–5. Ninety-day mortality decreased stepwise as the number of improving markers increased. At Day 3, mortality was 85.7% among patients with no improving markers and 40.0% among those with all four markers improving. Discordance patterns were clinically informative: mortality remained elevated when nRBC failed to improve despite improvement in WBC, CRP, and NLR, whereas isolated CRP improvement with nonimprovement of the other markers was not reassuring. In incremental models, nRBC provided the largest discrimination gain at Days 3 and 4 (ΔAUROC 0.040 and 0.044, respectively) and remained strongly informative at Day 5 (ΔAUROC 0.044). CRP contribution increased from ΔAUROC 0.016 at Day 3 to 0.044 at Day 5, where it was comparable to that of nRBC. Conclusions. In septic shock, early multimarker inflammatory trajectories provide clinically interpretable prognostic information during ICU days 3–5. Persistent nRBC nonimprovement identifies residual risk even when conventional inflammatory markers improve, while isolated CRP improvement should not be interpreted as reassuring. Accurate landmark risk-set definition is essential when evaluating serial ICU biomarkers.</p>
+        </section>
+        <section id="video" class="paper-video" data-pagefind-ignore><h2>Watch the explainer</h2><div class="paper-video-card is-short"><div class="yt-player yt-9x16" data-yt-id="3-Qo7Cf7YWo" data-yt-title="Septic Shock: CRP Is Falling. Is That Good News?"><a class="yt-play" href="https://www.youtube.com/shorts/3-Qo7Cf7YWo" aria-label="Play video: Septic Shock: CRP Is Falling. Is That Good News?"><img src="https://i.ytimg.com/vi/3-Qo7Cf7YWo/sddefault.jpg" data-yt-fallbacks="https://i.ytimg.com/vi/3-Qo7Cf7YWo/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="yt-play-icon" aria-hidden="true"><i class="ri-play-fill"></i></span></a></div><div class="paper-video-text"><p class="paper-video-title">Septic Shock: CRP Is Falling. Is That Good News?</p><p>Doctors follow four routine blood markers in septic shock: white cells, CRP, the neutrophil-to-lymphocyte ratio and nucleated red blood cells. In 1,907 intensive care stays at Sheba Medical Center, the more markers improved by day 3, the fewer patients died within 90 days (85.7% with none improving, a group of 7; 40.0% with all four). When only CRP improved, 70.0% died; when all but nucleated red cells improved, 53%. A look back at one hospital&#x27;s records: warning signs, not a decision rule.</p><p class="paper-video-more"><a href="/videos.html#v-3-Qo7Cf7YWo">More videos from the lab</a> · <a href="https://www.youtube.com/shorts/3-Qo7Cf7YWo" target="_blank" rel="noopener">Watch on YouTube</a></p></div></div></section>
+        
+<div class="paper-text">
+<h2 id="1-background">1 | Background</h2>
+<p>Septic shock is a dynamic syndrome <span class="cite">[<a href="#ref-1">1</a>]</span> in which the early response to therapy—and the need for escalation—must be reassessed repeatedly after initial resuscitation and source control <span class="cite">[<a href="#ref-2">2</a>]</span>. Serial laboratory markers are attractive for this purpose because they are routinely available and reflect partly distinct components of the host response. CRP represents the hepatic acute-phase response, and its kinetics have been associated with sepsis resolution and outcome; WBC reflects the magnitude and direction of the circulating leukocyte response, including the adverse prognostic significance of leukopenia; and NLR integrates neutrophilia and lymphopenia as a readily available measure of systemic inflammatory and immune dysregulation <span class="cite">[<a href="#ref-3">3</a>–<a href="#ref-8">8</a>]</span>. In contrast, circulating nucleated red blood cells (nRBCs) reflect erythropoietic and systemic physiologic stress rather than the conventional leukocyte or acute-phase response <span class="cite">[<a href="#ref-9">9</a>, <a href="#ref-10">10</a>]</span>. The complementary biology of these four routinely reported parameters, therefore, provides a rationale for evaluating their trajectories jointly rather than considering each marker in isolation.</p>
+<p>In healthy adults, nRBCs are generally absent from the peripheral circulation, whereas their appearance during critical illness has consistently been associated with adverse outcomes <span class="cite">[<a href="#ref-9">9</a>–<a href="#ref-11">11</a>]</span>. In a prospective medical ICU cohort, nRBC-positive patients had substantially higher mortality than nRBC-negative patients, with increasing mortality at higher nRBC concentrations <span class="cite">[<a href="#ref-10">10</a>]</span>. Subsequent studies demonstrated similar prognostic associations in surgical sepsis and in patients presenting with suspected sepsis, and a recent cohort of critically ill septic patients again found substantially higher nRBC concentrations among nonsurvivors <span class="cite">[<a href="#ref-12">12</a>–<a href="#ref-14">14</a>]</span>. Importantly, however, circulating nRBCs are not specific to sepsis. They may occur in clinical settings associated with severe hypoxemia, increased erythropoietic drive or red-cell destruction, recent hemorrhage or transfusion, hematologic or marrow disorders, and treatment with granulocyte colony-stimulating factor <span class="cite">[<a href="#ref-9">9</a>, <a href="#ref-15">15</a>]</span>. Accordingly, in the present study, nRBC was considered a marker of systemic physiologic and marrow stress rather than a sepsis-specific inflammatory biomarker.</p>
+<p>Prior studies typically evaluate CRP, WBC, NLR, or nRBC in isolation, often using single-marker thresholds or single time windows, even though bedside decisions are based on the <em>combined</em> interpretation of multiple markers <span class="cite">[<a href="#ref-3">3</a>–<a href="#ref-8">8</a>, <a href="#ref-10">10</a>–<a href="#ref-14">14</a>]</span>. Consequently, it remains unclear how <em>multimarker concordance</em> and specific <em>discordance</em> patterns at actionable ICU timepoints stratify longer term mortality risk, and which marker should dominate interpretation when markers disagree.</p>
+<p>We, therefore, applied a landmarking approach for dynamic risk reassessment <span class="cite">[<a href="#ref-16">16</a>]</span> to evaluate multimarker concordance and clinically relevant discordance among WBC, CRP, NLR, and nRBC at ICU days 3–5. We hypothesized that a greater number of improving markers would be associated with progressively lower 90-day mortality, and that persistent nRBC nonimprovement would identify residual risk when conventional inflammatory markers showed improvement. We additionally evaluated the incremental prognostic contribution of each marker beyond baseline clinical covariates.</p>
+<h2 id="2-methods">2 | Methods</h2>
+<h3 id="21-study-design-setting-and-eligibility">2.1 | Study Design, Setting, and Eligibility</h3>
+<p>We conducted a retrospective cohort study of adult ICU stays at Sheba Medical Center between 2012 and 2026. Eligible ICU stays were those of adults aged 18–120 years with a documented sepsis diagnosis, treatment with a norepinephrine infusion, and lactate &gt; 18 mg/dL (&gt; 2 mmol/L) within the first 24 h of ICU admission. These criteria defined the operational septic shock cohort used for the study. The final cohort comprised 1907 ICU stays. Cohort selection and landmark risk sets are shown in <a class="xref" href="#fig-1">Figure 1</a>. The unit of analysis was the ICU stay, and multiple ICU admissions from the same patient were treated as separate observations. No additional study-level exclusion criteria were applied. At each Day 3, Day 4, and Day 5 landmark, patients who had died or left the ICU before that landmark were excluded from that landmark-specific risk set. Reporting follows the STROBE statement <span class="cite">[<a href="#ref-17">17</a>]</span>.</p>
+<h3 id="22-ethics-and-registration">2.2 | Ethics and Registration</h3>
+<p>The study was approved by the Sheba Medical Center Institutional Review Board/Helsinki Committee (3161-26-SMC-D). The requirement for informed consent was waived because of the retrospective analysis of deidentified routinely collected clinical data. The study was not prospectively registered.</p>
+<h3 id="23-cohort-and-time-anchoring">2.3 | Cohort and Time Anchoring</h3>
+<p>Time zero was ICU admission. Analyses were performed at landmark days 3, 4, and 5. Baseline reference extrema (peak for CRP, NLR, nRBC; peak and nadir for WBC) were defined using all available measurements within the first 0–48 h (fixed window). At each landmark, the analysis was restricted to patients who were alive and still in the ICU at that time. Patients who died before a given landmark were therefore excluded from that landmark-specific risk set, whereas deaths occurring after the landmark and within 90 days of ICU admission were counted as outcome events. Thus, a patient who was alive at Day 3 but died before Day 4 contributed to the Day 3 analysis as a subsequent death but did not enter the Day 4 or Day 5 risk sets.</p>
+<p>Days 3–5 were selected to capture an early reassessment window after initial resuscitation, during which the direction of the host response may become more informative than the initial biomarker abnormality itself. By this stage, a resolving trajectory may provide reassurance that the inflammatory response is subsiding, whereas persistent or worsening abnormalities may identify patients in whom recovery is incomplete despite initial treatment. This timing is supported by previous sepsis studies showing that CRP trajectories become prognostically discriminative from approximately Day 3 and that CRP evolution during the first five ICU days is associated with outcome, as well as by studies demonstrating prognostic value of WBC, neutrophil, lymphocyte, and NLR kinetics during the first 3 days of septic shock <span class="cite">[<a href="#ref-5">5</a>, <a href="#ref-6">6</a>]</span>. We, therefore, evaluated consecutive Days 3, 4, and 5 rather than a single landmark to determine whether the prognostic information provided by concordant and discordant marker recovery evolved during this clinically relevant reassessment period.</p>
+<h3 id="24-landmark-value-selection">2.4 | Landmark Value Selection</h3>
+<p>For each marker, the landmark-day value was defined as the measurement nearest to the target landmark day. When timestamps were predominantly integer-day binned, we preferentially used the value recorded on the exact target day; if no exact-day value was available, we used the nearest measurement within ±0.75 days. When timestamps were not day-binned, we used the nearest measurement to the target day within ±0.75 days. We repeated completeness and phenotype assignment using a wider tolerance of ±1.25 days as a timing sensitivity analysis. At each landmark day <em>d</em>, we restricted analyses to patients alive and still in the ICU at day <em>d</em>.</p>
+<h3 id="25-markers-and-derived-variables">2.5 | Markers and Derived Variables</h3>
+<p>The four markers were WBC, CRP, NLR (absolute neutrophils divided by absolute lymphocytes), and nRBC. NLR was calculated from time-aligned paired absolute neutrophil and lymphocyte measurements only when the lymphocyte count was greater than zero; component pairs with timestamp differences &gt; 0.01 days were excluded. Measurements with a lymphocyte count of exactly zero were therefore treated as having undefined NLR and were considered missing for NLR-based analyses. Positive lymphocyte values, including values &lt; 0.1 × 10<sup><a href="#ref-9">9</a></sup>/L, were retained as measured without denominator flooring or substitution. For clinical interpretability, the distributions of the 0- to 48-h reference values, landmark values, and absolute changes from the reference value to each landmark were additionally summarized as median (interquartile range).</p>
+<h3 id="26-laboratory-measurements">2.6 | Laboratory Measurements</h3>
+<p>WBC, absolute neutrophil and lymphocyte counts, and nRBC were measured in the institutional hematology laboratory using automated Beckman Coulter hematology analyzers. Measurements were performed using the Beckman Coulter LH 700/LH 750 platforms up to 2019 and the Beckman Coulter DxH 900 platform from 2019 onward. NLR was calculated from paired absolute neutrophil and lymphocyte counts. CRP was measured in the institutional clinical chemistry laboratory using the Beckman Coulter AU5800 chemistry analyzer throughout the study period. All values used in the study were the routinely reported clinical laboratory results.</p>
+<figure id="fig-1">
+<a class="fig-zoom" href="figures/fig-1.webp" aria-label="Open the figure full size"><img src="figures/fig-1.webp" width="747" height="654" alt="Cohort flow chart" loading="lazy" decoding="async"></a>
+<figcaption><strong>FIGURE 1</strong> | Cohort flow chart.</figcaption>
+</figure>
+
+<figure class="table-figure" id="table-1">
+<figcaption><strong>TABLE 1</strong> | Baseline cohort characteristics.</figcaption>
+<div class="table-scroll"><table><tr><th>Characteristics</th><th>Overall (N = 1907)</th></tr><tr><td>Age (years)</td><td>64.8 (53.5–72.5)</td></tr><tr><td>Male sex</td><td>1126 (59.0%)</td></tr><tr><td>Weight (kg)</td><td>75.0 (65.0–90.0)</td></tr><tr><td>Height (cm)</td><td>170 (160–175)</td></tr><tr><td>Body mass index (kg/m2)</td><td>26.7 (23.7–31.2)</td></tr><tr><td>SOFA score (Day 1)</td><td>14 (11–16)</td></tr><tr><td>Invasive mechanical ventilation (Day 1)</td><td>1313 (68.9%)</td></tr><tr><td>Acute kidney injury</td><td>912 (47.8%)</td></tr><tr><td>Renal replacement therapy</td><td>626 (32.8%)</td></tr><tr><td>ICU length of stay, days</td><td>6.9 (2.9–14.2)</td></tr><tr><td>90-day mortality</td><td>981 (51.4%)</td></tr><tr class="row-group"><td>Sepsis source</td><td></td></tr><tr><th colspan="2">Sepsis source</th></tr><tr><td>Respiratory (pneumonia)</td><td>392 (20.6%)</td></tr><tr><td>Urinary (urosepsis)</td><td>117 (6.1%)</td></tr><tr><td>Abdominal</td><td>191 (10.0%)</td></tr><tr><td>Bloodstream</td><td>60 (3.1%)</td></tr><tr><td>Soft tissue</td><td>131 (6.9%)</td></tr><tr><td>CNS</td><td>6 (0.3%)</td></tr><tr><td>Multiple</td><td>340 (17.8%)</td></tr><tr><td>Other/unknown</td><td>670 (35.1%)</td></tr><tr class="row-group"><td>Comorbidities</td><td></td></tr><tr><th colspan="2">Comorbidities</th></tr><tr><td>Hypertension</td><td>819 (42.9%)</td></tr><tr><td>Diabetes mellitus</td><td>626 (32.8%)</td></tr><tr><td>Hyperlipidemia</td><td>688 (36.1%)</td></tr><tr><td>Obesity</td><td>204 (10.7%)</td></tr><tr><td>Ischemic heart disease</td><td>369 (19.3%)</td></tr><tr><td>Atrial fibrillation</td><td>311 (16.3%)</td></tr><tr><td>COPD</td><td>174 (9.1%)</td></tr><tr><td>Chronic kidney disease</td><td>311 (16.3%)</td></tr><tr><td>Chronic liver disease</td><td>182 (9.5%)</td></tr><tr><td>Ischemic event (stroke/MI)</td><td>513 (26.9%)</td></tr><tr><td>Hematologic malignancy</td><td>286 (15.0%)</td></tr></table></div>
+
+</figure>
+
+<h3 id="27-binary-direction-definition">2.7 | Binary Direction Definition</h3>
+<p>For CRP, NLR, and nRBC, improvement was defined as any decrease from the 0- to 48-h peak to the landmark value (primary threshold 0%). When the 0- to 48-h peak was zero, a landmark value that remained zero was classified as a favorable stable trajectory and grouped with improvement; otherwise, the marker was classified as nonimproving. For WBC, direction was defined relative to the clinical range (4–11 × 10<sup><a href="#ref-9">9</a></sup>/L). Leukopenia (&lt; 4 × 10<sup><a href="#ref-9">9</a></sup>/L) at the landmark was classified as nonimproving regardless of prior leukocytosis. In leukocytosis-dominant cases, decreasing WBC toward the range was classified as improving. In leukopenia-dominant cases, rising WBC toward 4 × 10<sup><a href="#ref-9">9</a></sup>/L was classified as improving. When WBC remained within 4–11 × 10<sup><a href="#ref-9">9</a></sup>/ L, it was classified as improving (stable-normal).</p>
+<h3 id="28-sensitivity-thresholds">2.8 | Sensitivity Thresholds</h3>
+<p>We repeated all trajectory assignments using relative improvement thresholds of 10%, 20%, 30%, 40%, and 50% for CRP, NLR, and nRBC (landmark value ≤ peak × [1 − threshold]). WBC thresholding used proportional movement toward the nearest normal bound (11 for leukocytosis, 4 for leukopenia).</p>
+<h3 id="29-trajectory-summaries">2.9 | Trajectory Summaries</h3>
+<p>At each landmark, we summarized outcomes by (i) the number of improving markers (0–4), (ii) all 16 marker-identity patterns, and (iii) strict 2-versus-2 partitions and focused discordance contrasts.</p>
+<h3 id="210-outcomes">2.10 | Outcomes</h3>
+<p>The primary outcome was all-cause 90-day mortality, defined as death within 90 days of ICU admission and ascertained through the Israeli national population/death registry, allowing capture of deaths occurring after hospital discharge. At each landmark, only patients alive and still in the ICU were eligible for that landmark-specific analysis; subsequent death by Day 90 was then evaluated among those patients. Because 28-day mortality is also commonly reported in sepsis studies, we repeated the primary trajectory and incremental-discrimination analyses using 28-day mortality as a sensitivity outcome.</p>
+<h3 id="211-statistical-analysis">2.11 | Statistical Analysis</h3>
+<p>We report 90-day mortality proportions with 95% binomial confidence intervals by pattern group and landmark. For trajectory summaries and discordance analyses, marker direction was treated as binary (improving vs. nonimproving). To quantify incremental prognostic contribution, we fit binomial logistic regression models (statsmodels GLM) at each landmark on a common complete-case sample (restricted to patients with baseline covariates and all four marker-specific covariate sets available). Baseline covariates were age at ICU admission, Day 1 SOFA score, peak lactate during the first 24 h after ICU admission, and systemic corticosteroid exposure from ICU admission through the respective landmark. Corticosteroid exposure was defined as any recorded administration of hydrocortisone, methylprednisolone, or dexamethasone before or at the landmark. Each marker was then evaluated separately by adding a prespecified marker-specific covariate set to the baseline model, consisting of the z-scored log-transformed landmark value and the z-scored log-change from the 0- to 48-h peak to the landmark value; for WBC, a leukopenia indicator (&lt; 4 × 10<sup><a href="#ref-9">9</a></sup>/L) was additionally included. Incremental value was assessed with a likelihood-ratio test (df = number of added features) and bootstrap change in AUROC (ΔAUROC). ΔAUROC confidence intervals were estimated via nonparametric bootstrap (300 resamples; seed = 123).</p>
+<h2 id="3-results">3 | Results</h2>
+<p>The cohort included 1,907 ICU stays, with 981 deaths within 90 days (51.4%). Baseline cohort characteristics are presented in <a class="xref" href="#table-1">Table 1</a>.</p>
+<p>Applying landmark risk-set restriction (alive and still in the ICU), 1365 stays remained at Day 3, 1223 at Day 4, and 1104 at Day 5 (Table S1b). Within these risk sets, incomplete marker assessment at the landmark was uncommon (5.2%, 4.4%, and 5.1% at Days 3–5, respectively) (Table S1a and S1b; Figure S1).</p>
+<p>Actual biomarker values showed substantial changes over the landmark period (Table S1c). Among patients in the Day 3 risk set, the median 0- to 48-h peak and Day 3 values were 19.15 and 13.79 × 10<sup><a href="#ref-9">9</a></sup>/L for WBC, 287.5 and 137.1 mg/L for CRP, 26.81 and 16.34 for NLR, and 0.01 and 0.00 × 10<sup><a href="#ref-9">9</a></sup>/L for nRBC, respectively. Median absolute changes from the 0- to 48-h peak were −3.53 × 10<sup><a href="#ref-9">9</a></sup>/L for WBC, −114.1 mg/L for CRP, −8.18 for NLR, and 0.00 × 10<sup><a href="#ref-9">9</a></sup>/L for nRBC. CRP and NLR showed further decreases at Days 4 and 5, whereas the median nRBC remained zero because of the strongly zero-inflated distribution. Full distributions at each landmark are provided in Table S1c.</p>
+<p>Among complete cases, mortality declined stepwise with a greater number of improving markers at all landmarks (Table S2; <a class="xref" href="#fig-2">Figure 2</a>). At Day 3, mortality ranged from 85.7% in those with 0/4 improving (<em>n</em> = 7) to 40.0% in those with 4/4 improving (<em>n</em> = 545). Similar gradients were observed at Days 4 and 5.</p>
+<figure id="fig-2">
+<a class="fig-zoom" href="figures/fig-2.webp" aria-label="Open the figure full size"><img src="figures/fig-2.webp" width="687" height="894" alt="Ninety-day mortality by number of improving markers at Days 3, 4 and 5, and mortality for aligned and discordant marker patterns" loading="lazy" decoding="async"></a>
+<figcaption><strong>FIGURE 2</strong> | Mortality by number of improving markers at each landmark and key discordant phenotypes. Mortality gradients by inflammatory-marker improvement and high-risk discordance patterns (ICU days 3–5). (a) Ninety-day mortality (points) with 95% binomial confidence intervals (error bars) plotted against the number of improving markers (0–4) at the Day 3, Day 4, and Day 5 landmarks. For CRP, NLR, and nRBC, improvement was defined as a decrease from the 0- to 48-h peak, with stable zero values (0 ⟶ 0) classified as favorable and grouped with improvement; WBC improvement was defined as movement toward the physiologic range (4–11 × 10<sup><a href="#ref-9">9</a></sup>/L) while avoiding leukopenia (< 4 × 10<sup>9</sup>/L). The table below the plot shows the number of complete-case patients in each category for each landmark. (b) Focused discordance phenotypes at each landmark showing 90-day mortality (points) with 95% confidence intervals (horizontal bars). “Aligned (all improving)” denotes improvement in all four markers. “Discordant (nRBC not improving)” denotes lack of nRBC improvement despite improvement in the other markers, and “discordant (CRP only improving)” denotes isolated CRP improvement with nonimprovement of the remaining markers. Sample sizes for each phenotype are shown on the right.</figcaption>
+</figure>
+
+<p>Sensitivity analyses that required larger relative declines from the 0- to 48-h peak to define “improvement” (≥10%, ≥20%, ≥30%, ≥40%, and ≥50%) preserved the same qualitative risk ordering across landmarks. Across thresholds, Day 3 mortality remained 33.5%–38.7% for 4/4 improving (<em>n</em> = 140–462) versus 67.6%–88.2% for 0/4 improving (<em>n</em> = 17–102). High-risk discordant phenotypes were also stable under these stricter definitions, including nRBC nonimprovement despite improvement in WBC/CRP/NLR (Day 3: 40.4%–51.8%; Day 5: 47.4%–52.3%) and isolated CRP improvement with the other three markers nonimproving (Day 3: 58.8%–69.2%; Day 4: 61.6%–74.5%).</p>
+<p>The findings were also preserved when 28-day mortality was used as the outcome (Table S6). Mortality decreased progressively with increasing numbers of improving markers at all three landmarks. Among patients with all four markers improving, 28-day mortality was 26.1%, 22.6%, and 22.8% at Days 3, 4, and 5, respectively, compared with 33.3%, 34.0%, and 32.2% when nRBC failed to improve despite improvement in WBC, CRP, and NLR. nRBC remained the marker with the largest incremental discrimination gain at all three landmarks (ΔAUROC 0.034, 0.042, and 0.039 at Days 3, 4, and 5, respectively).</p>
+<p>Analysis of marker-identity patterns clarified the clinical meaning of discordance (Table S3; <a class="xref" href="#fig-2">Figure 2</a> and S3). Mortality remained elevated when nRBC did not improve despite improvement in WBC, CRP, and NLR (Day 3: 53%; Day 5: 51.2%). In contrast, isolated CRP improvement with the other three markers nonimproving was high risk (Day 3: 70.0%; Day 4: 74.4%). Strict 2-versus-2 partitions further supported the importance of patterns involving nonimproving nRBC and/or WBC (Table S4).</p>
+<p>In incremental modeling beyond baseline covariates, nRBC provided the largest discrimination gain at Days 3 and 4 (ΔAUROC 0.040 and 0.044, respectively) and remained strongly informative at Day 5 (ΔAUROC 0.044). CRP contribution increased over time, from ΔAUROC 0.016 at Day 3 to 0.044 at Day 5, where its incremental discrimination gain was comparable to that of nRBC (Table S5; <a class="xref" href="#fig-3">Figure 3</a>). WBC provided smaller incremental gains, whereas NLR added little incremental discrimination.</p>
+<figure id="fig-3">
+<a class="fig-zoom" href="figures/fig-3.webp" aria-label="Open the figure full size"><img src="figures/fig-3.webp" width="815" height="415" alt="Incremental discrimination gain (ΔAUROC) of each marker" loading="lazy" decoding="async"></a>
+<figcaption><strong>FIGURE 3</strong> | Incremental discrimination gain (ΔAUROC) of each marker. Incremental discrimination gain (ΔAUROC) of each marker across landmark days. Shown are the bootstrap mean increases in area under the receiver operating characteristic curve (ΔAUROC) when adding each inflammatory marker—CRP, NLR, WBC, and nRBC—to the prespecified baseline covariate model at ICU days 3, 4, and 5. Points represent bootstrap means, and error bars represent 95% bootstrap confidence intervals. The horizontal line at 0 indicates no improvement in discrimination compared with the baseline model. Bootstrap used 300 resamples (seed = 123). Baseline model AUROC: Day 3 = 0.689, Day 4 = 0.677, and Day 5 = 0.666 (as reported in Table S5).</figcaption>
+</figure>
+
+<p>Selected Day 3 discordance patterns are summarized graphically in <a class="xref" href="#fig-4">Figure 4</a>.</p>
+<figure id="fig-4">
+<a class="fig-zoom" href="figures/fig-4.webp" aria-label="Open the figure full size"><img src="figures/fig-4.webp" width="645" height="1041" alt="Illustrative clinical interpretation framework for Day 3 four-marker discordance" loading="lazy" decoding="async"></a>
+<figcaption><strong>FIGURE 4</strong> | Illustrative clinical interpretation framework for Day 3 four-marker discordance. This schematic summarizes selected Day 3 trajectory patterns for WBC, CRP, NLR, and nRBC relative to their 0- to 48-h reference extrema. It is intended as a visual synthesis of the observed mortality patterns, highlighting the persistent adverse signal associated with lack of nRBC improvement and the limited reassurance of isolated CRP improvement. The figure is descriptive and hypothesis-generating and should not be interpreted as a validated decision algorithm.</figcaption>
+</figure>
+
+<p>The incremental nRBC findings were also preserved in a sensitivity analysis excluding patients with hematologic malignancy (Table S7).</p>
+<p>Missingness assessment showed that most apparent “missingness” in earlier analyses was attributable to including observations after ICU discharge in the landmark denominator. After restricting to the ICU risk set using length of stay, the incomplete fraction decreased to approximately 4%–5%. Widening the landmark timing tolerance from ±0.75 to ±1.25 days further reduced incompleteness modestly (Figure S2). Exact zero lymphocyte counts were uncommon at the landmarks, occurring in 4/1337 (0.30%), 3/1206 (0.25%), and 1/1083 (0.09%) evaluable patients at Days 3, 4, and 5, respectively. Positive lymphocyte counts &lt; 0.1 × 10<sup>9</sup>/L occurred in 5.3%, 4.8%, and 4.5%, respectively.</p>
+<h2 id="4-discussion">4 | Discussion</h2>
+<p>In this single-center cohort spanning 2012–2026, four routinely available inflammatory markers provided consistent early risk stratification in septic shock when evaluated using landmark risk-set methodology. The most robust descriptive finding was a stepwise decline in 90-day mortality with increasing numbers of improving markers across Days 3–5. This simple summary resolves the interpretability challenge of a large “other” group by treating discordance as a spectrum rather than a remainder category.</p>
+<p>The contrast between CRP and nRBC is clinically important. CRP is widely used to follow response, yet isolated CRP improvement carried high mortality when the other three markers did not improve. In contrast, failure of nRBC to improve identified persistent risk even when WBC, CRP, and NLR improved. Incremental modeling further characterized this distinction: nRBC provided the largest discrimination gain at Days 3 and 4 and remained strongly informative at Day 5, whereas the incremental contribution of CRP increased over time and became comparable to that of nRBC by Day 5.</p>
+<p><a class="xref" href="#fig-4">Figure 4</a> provides an illustrative synthesis of selected Day 3 discordance patterns. The observed findings suggest that improvement in a single conventional inflammatory marker should not necessarily be interpreted as global recovery when other markers remain abnormal. In particular, persistent nRBC nonimprovement despite improvement in WBC, CRP, and NLR may indicate residual physiologic or marrow stress not captured by the conventional inflammatory markers, while isolated CRP improvement should be interpreted in the context of the broader four-marker pattern. Conversely, concordant improvement across all four markers was associated with a more favorable risk profile. The schematic is intended as a descriptive visual summary of these associations rather than as a validated clinical decision algorithm.</p>
+<p>These conclusions were robust when varying the improvement definition (≥10%–50% relative decline) and when widening the landmark sampling tolerance (±1.25 days), which modestly reduced incomplete marker capture (e.g., Day 3 incompleteness from 5.2% to 3.9%) without changing the direction or ordering of the mortality gradients.</p>
+<p>Limitations include the retrospective design and potential confounding by illness severity and practice changes over the long study period. The study period also encompassed a change in hematology instrumentation in 2019, which may have introduced some analytical heterogeneity despite all measurements being routine clinical laboratory results obtained within the same institutional laboratory system. Baseline covariates were limited to those available in the dataset and may not fully capture time-varying treatments. Some strata remained small (e.g., 0/4 improving), and estimates there are imprecise. External validation may be constrained by marker availability (particularly CRP and nRBC) in public datasets.</p>
+<h2 id="5-conclusions">5 | Conclusions</h2>
+<p>Multimarker trajectories of WBC, CRP, NLR, and nRBC provide coherent prognostic information in septic shock during ICU days 3–5. nRBC shows a strong and consistent incremental prognostic contribution and identifies persistent risk even when conventional inflammatory markers improve. Correct landmark risk-set definition using ICU length of stay is essential to avoid spurious missingness.</p>
+<h3 id="author-contributions">Author Contributions</h3>
+<p>Yonatan Gargi conceived and designed the study, performed substantial data analysis and interpretation, and drafted the manuscript.</p>
+<p>Teddy Lazebnik contributed to study methodology, data analysis strategy, and critical revision of the manuscript.</p>
+<p>Amir Cohen, Ori Levi, Dorit Stein, Dor Cohen, Jacob Vine, Hamutal S. Taube, and Eran Segal contributed to study design, clinical interpretation of the data, and critical revision of the manuscript.</p>
+<h3 id="acknowledgments">Acknowledgments</h3>
+<p>The authors have nothing to report.</p>
+<h3 id="funding">Funding</h3>
+<p>The authors received no specific funding for this work.</p>
+<h3 id="disclosure">Disclosure</h3>
+<p>All authors read and approved the final manuscript.</p>
+<h3 id="ethics-statement">Ethics Statement</h3>
+<p>This study was approved by the Sheba Medical Center institutional review board/Helsinki committee (3161-26-SMC-D). The requirement for informed consent was waived because of the retrospective analysis of deidentified routine-care data.</p>
+<h3 id="consent">Consent</h3>
+<p>The authors have nothing to report.</p>
+<h3 id="conflicts-of-interest">Conflicts of Interest</h3>
+<p>The authors declare no conflicts of interest.</p>
+<h3 id="data-availability-statement">Data Availability Statement</h3>
+<p>The datasets generated and/or analyzed during the current study are not publicly available because of institutional confidentiality restrictions but are available from the corresponding author on reasonable request and with institutional approval.</p>
+<h3 id="supporting-information">Supporting Information</h3>
+<p>Additional supporting information can be found online in the Supporting Information section. <strong>Supporting Information.</strong> The supporting information provides expanded methods and sensitivity analyses, Tables S1a–S7, and Figures S1–S3 showing landmark risk sets, marker completeness, the effect of a wider sampling tolerance, and mortality across selected marker-identity patterns.</p>
+<section id="article-notes" class="paper-notes" data-pagefind-ignore><h2>Article notes</h2><dl><div><dt>Publication history</dt><dd>Received 14 May 2026 · Accepted 21 September 2026</dd></div><div><dt>Keywords</dt><dd><ul class="kw-list"><li>90-day mortality</li><li>C-reactive protein</li><li>landmark analysis</li><li>neutrophil-to-lymphocyte ratio</li><li>nucleated red blood cells</li><li>septic shock</li><li>trajectories</li></ul></dd></div><div><dt>Funding</dt><dd>The authors received no specific funding for this work.</dd></div><div><dt>Competing interests</dt><dd>The authors declare no conflicts of interest.</dd></div><div><dt>Data availability</dt><dd>The datasets generated and/or analyzed during the current study are not publicly available because of institutional confidentiality restrictions but are available from the corresponding author on reasonable request and with institutional approval.</dd></div><div><dt>Abbreviations</dt><dd><ul class="abbr-list"><li><abbr>CRP</abbr> C-reactive protein</li><li><abbr>ICU</abbr> intensive care unit</li><li><abbr>NLR</abbr> neutrophil-to-lymphocyte ratio</li><li><abbr>nRBC</abbr> nucleated red blood cells</li><li><abbr>SOFA</abbr> Sequential Organ Failure Assessment</li><li><abbr>WBC</abbr> white blood cell count</li><li><abbr>ΔAUROC</abbr> change in the area under the receiver operating characteristic curve</li></ul></dd></div></dl></section>
+<h2 id="references">References</h2>
+<ol class="paper-refs" data-pagefind-ignore>
+<li id="ref-1">M. Singer, C. S. Deutschman, C. W. Seymour, et al., “The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3),” JAMA 315, no. 8 (2016): 801–810, <a href="https://doi.org/10.1001/jama.2016.0287" target="_blank" rel="noopener">doi:10.1001/jama.2016.0287</a></li>
+<li id="ref-2">L. Evans, A. Rhodes, W. Alhazzani, et al., “Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2021,” Intensive Care Medicine 47, no. 11 (2021): 1181–1247, <a href="https://doi.org/10.1007/s00134-021-06506-y" target="_blank" rel="noopener">doi:10.1007/s00134-021-06506-y</a></li>
+<li id="ref-3">Z. Huang, Z. Fu, W. Huang, and K. Huang, “Prognostic Value of neutrophil-to-lymphocyte Ratio in Sepsis: A Meta-Analysis,” The American Journal of Emergency Medicine 38, no. 3 (2020): 641–647, <a href="https://doi.org/10.1016/j.ajem.2019.10.023" target="_blank" rel="noopener">doi:10.1016/j.ajem.2019.10.023</a></li>
+<li id="ref-4">S. H. Belok, N. A. Bosch, E. S. Klings, and A. J. Walkey, “Evaluation of Leukopenia During Sepsis as a Marker of Sepsis-Defining Organ Dysfunction,” PLoS One 16, no. 6 (2021): e0252206, <a href="https://doi.org/10.1371/journal.pone.0252206" target="_blank" rel="noopener">doi:10.1371/journal.pone.0252206</a></li>
+<li id="ref-5">P. Póvoa, A. M. Teixeira-Pinto, and A. H. Carneiro, “Portuguese Community-Acquired Sepsis Study Group SACiUCI. C-reactive Protein, An Early Marker of Community-Acquired Sepsis Resolution: A Multi-Center Prospective Observational Study,” Critical Care 15, no. 4 (2011): R169, <a href="https://doi.org/10.1186/cc10313" target="_blank" rel="noopener">doi:10.1186/cc10313</a></li>
+<li id="ref-6">Q. Li, J. Xie, Y. Huang, et al., “Leukocyte Kinetics During the Early Stage Acts as a Prognostic Marker in Patients with Septic Shock in Intensive Care Unit,” Medicine (Baltimore) 100, no. 23 (2021): e26288, <a href="https://doi.org/10.1097/MD.0000000000026288" target="_blank" rel="noopener">doi:10.1097/MD.0000000000026288</a></li>
+<li id="ref-7">H. Koozi, M. Lengquist, and A. Frigyesi, “C-reactive Protein as a Prognostic Factor in Intensive Care Admissions for Sepsis: A Swedish Multicenter Study,” Journal of Critical Care 56 (2020): 73–79, <a href="https://doi.org/10.1016/j.jcrc.2019.12.009" target="_blank" rel="noopener">doi:10.1016/j.jcrc.2019.12.009</a></li>
+<li id="ref-8">E. Rimmer, A. Garland, A. Kumar, et al., “White Blood Cell Count Trajectory and Mortality in Septic Shock: A Historical Cohort Study,” Canadian Journal of Anaesthesia 69, no. 10 (2022): 1230–1239, <a href="https://doi.org/10.1007/s12630-022-02282-5" target="_blank" rel="noopener">doi:10.1007/s12630-022-02282-5</a></li>
+<li id="ref-9">K. Pikora, A. Krętowska-Grunwald, M. Krawczuk-Rybak, and M. Sawicka-Żukowska, “Diagnostic Value and Prognostic Significance of Nucleated Red Blood Cells (NRBCs) in Selected Medical Conditions,” Cells 12, no. 14 (2023): 1817, <a href="https://doi.org/10.3390/cells12141817" target="_blank" rel="noopener">doi:10.3390/cells12141817</a></li>
+<li id="ref-10">A. Stachon, E. Segbers, T. Holland-Letz, R. Kempf, S. Hering, and M. Krieg, “Nucleated Red Blood Cells in the Blood of Medical Intensive Care Patients Indicate Increased Mortality Risk: A Prospective Cohort Study,” Critical Care 11, no. 3 (2007): R62, <a href="https://doi.org/10.1186/cc5932" target="_blank" rel="noopener">doi:10.1186/cc5932</a></li>
+<li id="ref-11">J. J. G. Monteiro, O. Torres Dde, M. C. da Silva, et al., “Nucleated Red Blood Cells as Predictors of all-Cause Mortality in Cardiac Intensive Care Unit Patients: A Prospective Cohort Study,” PLoS One 10, no. 12 (2015): e0144259, <a href="https://doi.org/10.1371/journal.pone.0144259" target="_blank" rel="noopener">doi:10.1371/journal.pone.0144259</a></li>
+<li id="ref-12">S. Desai, S. L. Jones, K. L. Turner, J. Hall, and L. J. Moore, “Nucleated Red Blood Cells Are Associated with a Higher Mortality Rate in Patients with Surgical Sepsis,” Surgical Infections 13, no. 6 (2012): 360–365, <a href="https://doi.org/10.1089/sur.2011.089" target="_blank" rel="noopener">doi:10.1089/sur.2011.089</a></li>
+<li id="ref-13">E. K. Amundsen, C. Binde, E. E. Christensen, O. Klingenberg, D. Kvale, and A. R. Holten, “Prognostic Value of Nucleated RBCs for Patients with Suspected Sepsis in the Emergency Department: A Single-Center Prospective Cohort Study,” Critical Care Explorations 3, no. 7 (2021): e0490, <a href="https://doi.org/10.1097/CCE.0000000000000490" target="_blank" rel="noopener">doi:10.1097/CCE.0000000000000490</a></li>
+<li id="ref-14">F. Niebhagen, A. Kirsch, R. Schau, et al., “Nucleated Red Blood Cells as a Prognostic Marker for Mortality in Septic Critically Ill Patients: An Observational Study,” Aaesthesia Critical Care &amp; Pain Medicine 44, no. 6 (2025): 101605, <a href="https://doi.org/10.1016/j.accpm.2025.101605" target="_blank" rel="noopener">doi:10.1016/j.accpm.2025.101605</a></li>
+<li id="ref-15">L. L. Schmitz, J. S. McClure, C. E. Litz, et al., “Morphologic and Quantitative Changes in Blood and Marrow Cells Following Growth Factor Therapy,” American Journal of Clinical Pathology 101, no. 1 (1994): 67–75, <a href="https://doi.org/10.1093/ajcp/101.1.67" target="_blank" rel="noopener">doi:10.1093/ajcp/101.1.67</a></li>
+<li id="ref-16">H. C. van Houwelingen, “Dynamic Prediction by Landmarking in Event History Analysis,” Scandinavian Journal of Statistics 34, no. 1 (2007): 70–85, <a href="https://doi.org/10.1111/j.1467-9469.2006.00529.x" target="_blank" rel="noopener">doi:10.1111/j.1467-9469.2006.00529.x</a></li>
+<li id="ref-17">E. von Elm, D. G. Altman, M. Egger, et al., “The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) Statement: Guidelines for Reporting Observational Studies,” PLoS Medicine 4, no. 10 (2007): e296, <a href="https://doi.org/10.1371/journal.pmed.0040296" target="_blank" rel="noopener">doi:10.1371/journal.pmed.0040296</a></li>
+</ol>
+</div>
+        
+        <p class="paper-source" data-pagefind-ignore><i class="ri-information-line" aria-hidden="true"></i> This page reproduces the article Gargi et al. (2026), <em>Critical Care Research and Practice</em>, <a href="https://doi.org/10.1155/ccrp/9570588" target="_blank" rel="noopener">doi:10.1155/ccrp/9570588</a>, under the <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">CC BY</a> licence. Text, tables and figures were extracted from the PDF and the layout adapted for the web; the PDF is the version of record.</p>
+      </article>
+    </div>
+
+    <section class="paper-related" aria-labelledby="related-title"><div class="paper-wrap"><h2 id="related-title">Related research</h2><div class="related-grid"><a class="related-card related-project" href="/projects/personalized-medicine-ai/"><img src="/img/projects/project1.webp" alt="" loading="lazy" decoding="async"><span class="related-kind"><i class="ri-flask-line" aria-hidden="true"></i>Research project</span><strong>Data-Driven Precise and Personalized Medicine</strong><span class="related-text">Harnessing AI to tailor treatments to individuals and improve medical resource allocation at the community level.</span></a><a class="related-card" href="/publications/hemodynamic-inflammatory-discordance-septic-shock-multicohort-landmark/"><span class="related-kind"><i class="ri-article-line" aria-hidden="true"></i>Paper · 2026</span><strong>Hemodynamic–Inflammatory Discordance in Septic Shock: A Multicohort Landmark Analysis</strong><span class="related-text">Journal of Intensive Care Medicine</span></a><a class="related-card" href="/publications/noradrenaline-trajectory-phenotypes-septic-shock-derivation-external/"><span class="related-kind"><i class="ri-article-line" aria-hidden="true"></i>Paper · 2026</span><strong>Noradrenaline-trajectory phenotypes in septic shock: derivation and external validation in two independent cohorts</strong><span class="related-text">Intensive Care Medicine Experimental</span></a></div><p class="related-more"><a href="/publications.html">All publications</a></p></div></section>
+  </main>
+
+  <dialog id="cite-dialog" class="paper-dialog" aria-labelledby="cite-title">
+    <div class="dialog-head">
+      <h2 id="cite-title">Cite this paper</h2>
+      <button type="button" class="dialog-close" aria-label="Close"><i class="ri-close-line" aria-hidden="true"></i></button>
+    </div>
+    <p class="dialog-label">APA</p>
+    <pre class="cite-box" id="cite-apa">Gargi, Y., Lazebnik, T., Cohen, A., Levi, O., Stein, D., Cohen, D., Vine, J., Taube, H. S., &amp; Segal, E. (2026). Early Inflammatory-Marker Trajectories and 90-Day Mortality in Septic Shock: A Landmark Analysis of CRP, WBC, NLR, and Nucleated Red Blood Cells. Critical Care Research and Practice, 2026, 9570588. https://doi.org/10.1155/ccrp/9570588</pre>
+    <button type="button" class="paper-btn" data-copy="cite-apa"><i class="ri-file-copy-line" aria-hidden="true"></i><span>Copy APA</span></button>
+    <p class="dialog-label">BibTeX</p>
+    <pre class="cite-box" id="cite-bib">@article{gargi2026early,
+  title = {Early Inflammatory-Marker Trajectories and 90-Day Mortality in Septic Shock: A Landmark Analysis of CRP, WBC, NLR, and Nucleated Red Blood Cells},
+  author = {Gargi, Yonatan and Lazebnik, Teddy and Cohen, Amir and Levi, Ori and Stein, Dorit and Cohen, Dor and Vine, Jacob and Taube, Hamutal S. and Segal, Eran},
+  journal = {Critical Care Research and Practice},
+  volume = {2026},
+  pages = {9570588},
+  year = {2026},
+  doi = {10.1155/ccrp/9570588}
+}</pre>
+    <button type="button" class="paper-btn" data-copy="cite-bib"><i class="ri-file-copy-line" aria-hidden="true"></i><span>Copy BibTeX</span></button>
+  </dialog>
+
+      <!-- Footer -->
+      <footer class="bg-gray-900 text-white py-12 mt-20">
+         <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-8">
+            <div>
+               <img loading="lazy" decoding="async" src="/img/LOGO_Blue.svg" alt="Applied Computational Mathematics Laboratory footer logo" width="100" height="72"/>
+               <p class="text-gray-400 mb-4">Advancing computational mathematics through real-world problem solving.</p>
+            </div>
+            <div>
+               <h2 class="font-semibold mb-3">Courses</h2>
+               <ul class="space-y-2 text-gray-400">
+                  <li><a href="/rl-course/" class="hover:text-white">Reinforcement Learning</a></li>
+                  <li><a href="/epidemic-modeling/" class="hover:text-white">Epidemic Modeling</a></li>
+                  <li><a href="/symbolic-laws/" class="hover:text-white">Symbolic Physical Laws Discovery</a></li>
+                  <li><a href="/non-observed-economy/" class="hover:text-white">Non-Observed Economy</a></li>
+               </ul>
+            </div>
+            <div>
+               <h2 class="font-semibold mb-3">Resources</h2>
+               <ul class="space-y-2 text-gray-400">
+                  <li><a href="/publications.html" class="hover:text-white">Publications</a></li>
+                  <li><a href="/tools.html" class="hover:text-white">Tools</a></li>
+                  <li><a href="/media.html" class="hover:text-white">Media</a></li>
+                  <li><a href="/videos.html" class="hover:text-white">Videos</a></li>
+               </ul>
+            </div>
+            <div>
+               <h2 class="font-semibold mb-3">Contact Info</h2>
+               <p class="text-gray-400">Department of Information Systems,<br>University of Haifa<br>Department of Computing,<br>Jönköping University<br>Lazebnik.teddy (at) gmail.com<br></p>
+            </div>
+         </div>
+         <div class="text-center text-gray-500 text-sm mt-10 border-t border-gray-800 pt-6">
+            © 2025-<script>document.write(new Date().getFullYear())</script> Applied Computational Mathematics Laboratory. All rights reserved to <a href="https://teddylazebnik.com">Teddy Lazebnik</a>.
+         </div>
+      </footer>
+      <script src="/js/videos.js"></script>
+      <script src="/js/paper-page.js" defer></script>
+      <script>
+        (function () {
+          // menu and navbar (js/main.js expects to sit at the site root)
+          var btn = document.getElementById('menu-btn'), menu = document.getElementById('mobile-menu'), nav = document.getElementById('navbar');
+          btn.addEventListener('click', function () { menu.classList.toggle('max-h-0'); menu.classList.toggle('max-h-screen'); });
+          var onScroll = function () { nav.classList.toggle('nav-scrolled', window.scrollY > 10); };
+          window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+          // cite dialog + copy buttons
+          var dialog = document.getElementById('cite-dialog');
+          document.querySelectorAll('[data-dialog]').forEach(function (b) {
+            b.addEventListener('click', function () { if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', ''); });
+          });
+          dialog.querySelector('.dialog-close').addEventListener('click', function () { dialog.close(); });
+          dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+          function flash(button, text) {
+            var label = button.querySelector('span'), old = label.textContent;
+            label.textContent = text; setTimeout(function () { label.textContent = old; }, 1600);
+          }
+          document.querySelectorAll('[data-copy]').forEach(function (b) {
+            b.addEventListener('click', function () {
+              var text = document.getElementById(b.getAttribute('data-copy')).textContent;
+              navigator.clipboard.writeText(text).then(function () { flash(b, 'Copied'); });
+            });
+          });
+          document.getElementById('share-btn').addEventListener('click', function () {
+            var b = this, data = { title: document.title, url: location.href.split('#')[0] };
+            if (navigator.share) { navigator.share(data).catch(function () {}); }
+            else { navigator.clipboard.writeText(data.url).then(function () { flash(b, 'Link copied'); }); }
+          });
+
+          // highlight the section being read in "On this page"
+          var links = {};
+          document.querySelectorAll('.paper-toc a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+          var heads = Array.prototype.filter.call(document.querySelectorAll('#full-text h2[id], #full-text h3[id], #full-text section[id]'), function (h) { return links[h.id]; });
+          if ('IntersectionObserver' in window && heads.length) {
+            var current = null;
+            var io = new IntersectionObserver(function (entries) {
+              entries.forEach(function (e) {
+                if (e.isIntersecting) {
+                  if (current) current.classList.remove('is-active');
+                  current = links[e.target.id]; current.classList.add('is-active');
+                }
+              });
+            }, { rootMargin: '-90px 0px -70% 0px' });
+            heads.forEach(function (h) { io.observe(h); });
+          }
+        })();
+      </script>
+   </body>
+</html>
