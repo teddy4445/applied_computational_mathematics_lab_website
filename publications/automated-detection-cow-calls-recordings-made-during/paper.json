@@ -1,0 +1,144 @@
+{
+  "title": "Automated detection of cow calls in recordings made during social isolation",
+  "pub_type": "Paper",
+  "short_title": "Can AI pick out a cow's call from the noise of a farm?",
+  "authors": [
+    {
+      "name": "Madalina Mincu-Iorga",
+      "given": "Madalina",
+      "family": "Mincu-Iorga",
+      "affiliations": [
+        1
+      ],
+      "corresponding": true
+    },
+    {
+      "name": "Dinu Gavojdian",
+      "given": "Dinu",
+      "family": "Gavojdian",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Anna Zamansky",
+      "given": "Anna",
+      "family": "Zamansky",
+      "affiliations": [
+        2
+      ]
+    },
+    {
+      "name": "Teddy Lazebnik",
+      "given": "Teddy",
+      "family": "Lazebnik",
+      "affiliations": [
+        3,
+        4
+      ]
+    }
+  ],
+  "affiliations": {
+    "1": "Cattle Production Systems Laboratory, Research and Development Institute for Bovine, Balotesti, Romania",
+    "2": "Tech4Animals Laboratory, Information Systems Department, University of Haifa, Haifa, Israel",
+    "3": "Information Systems Department, University of Haifa, Haifa, Israel",
+    "4": "Computing Department, Jönköping University, Jönköping, Sweden"
+  },
+  "journal": "Applied Animal Behaviour Science",
+  "year": 2026,
+  "volume": "307",
+  "issue": "",
+  "pages": "107280",
+  "doi": "10.1016/j.applanim.2026.107280",
+  "published": "2026-12-22",
+  "received": "2026-04-15",
+  "accepted": "2026-12-21",
+  "abstract": "Machine learning (ML) techniques are increasingly being used in cattle vocal communication research, addressing a wide range of tasks, such as distinguishing between high and low frequency calls, identifying ingestive behaviour sounds or classifying calls like oestrus and coughs. Nevertheless, although some studies have addressed cattle sound classification from background noise, detection of cow sounds from large on-farm recordings remains limited, highlighting the need for annotated vocalization datasets. In this study, we developed an ML-based model for detecting candidate cattle vocalizations in continuous recordings from individually isolated dairy cows at one experimental farm. We fine-tuned the pretrained Wavegram-Logmel-CNN14 audio model as a binary classifier of cow calls versus other sounds, using 71 manually segmented calls and 64 other farm sounds, and applied it with a sliding window to continuous recordings. The classifier reached 0.97 accuracy in cross-validation and classified all 26 held-out clips correctly. Window length and decision threshold were selected on separate calibration recordings. On 19.8 h of publicly annotated recordings from 20 cows (3552 calls), detection reached an event-level F1 of 0.67 (95% CI 0.61–0.73) with an onset tolerance of ±1 s and 0.61 (0.54–0.67) with 50% reciprocal overlap, the criterion used for previously published detectors on the same recordings. Recall was lower for low-frequency than for high-frequency calls. Using the proposed model can potentially reduce the time required for annotating vocalization datasets, enhancing efficiency in sound data processing. Moreover, by enabling the automatic detection of vocal indicators linked to emotional states, it supports the development of behaviour-based tools for welfare monitoring. The accuracy of vocalization onset and offset boundaries and performance on simultaneous vocalizations from multiple cows were not evaluated.",
+  "keywords": [
+    "Animal bioacoustics",
+    "Convolutional neural network classifier",
+    "Cow calls",
+    "Machine learning",
+    "Sounds binary classification"
+  ],
+  "license": {},
+  "funding": "This work was supported by a grant from the Ministry of Research, Innovation, and Digitization, CNCS/CCCDI-UEFISCDI, project number PN-IV-P8–8.1-PRE-HE-ORG-2025–0265, within PNCDI IV.",
+  "competing_interests": "The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.",
+  "data_availability": "The cow recordings used in this study are publicly available (Gavojdian et al., 2024; https://gitlab.com/is-annazam/bovinetalk). Continuous detection was evaluated on the publicly available BovineTalk-2 reference annotations released with Dragne et al. (2026).",
+  "editor": "",
+  "abbreviations": [
+    [
+      "CNN",
+      "convolutional neural network"
+    ],
+    [
+      "HFC",
+      "high-frequency call"
+    ],
+    [
+      "IQR",
+      "interquartile range"
+    ],
+    [
+      "LFC",
+      "low-frequency call"
+    ],
+    [
+      "MCC",
+      "Matthews correlation coefficient"
+    ],
+    [
+      "MFCC",
+      "mel-frequency cepstral coefficients"
+    ]
+  ],
+  "summary": "People who study how cows communicate still have to find each call by ear in hours of barn audio. We fine-tuned a pretrained audio neural network (Wavegram-Logmel-CNN14) to tell cow calls apart from other farm sounds, such as metal clanging, flies, birds, dung and human voices, using 71 calls and 64 other sounds from recordings of 20 dairy cows made during social isolation at one experimental farm in Romania, and then slid it along continuous recordings. It sorted isolated clips almost perfectly (0.97 cross-validated accuracy, and all 26 held-out clips right). On 19.8 hours of independently annotated recordings with 3,552 calls, it found calls with an event-level F1 of 0.67 when a detection had to start within 1 second of a call, or 0.61 under the stricter 50%-overlap rule used for earlier detectors on the same recordings, with a more even balance of precision and recall than the published methods. Its detections covered about 11% of the audio, so it can work as a first-pass filter for annotators, but about 38% of calls were missed and people still need to check the output.",
+  "key_findings": [
+    "The fine-tuned CNN14 classified 106 of 109 clips correctly in 5-fold cross-validation (accuracy 0.97, 95% CI 0.92–0.99; MCC 0.95; three missed calls and no false alarms) and all 26 held-out clips (14 calls, 12 other sounds). A simple MFCC + Random Forest baseline did as well on clips (108/109; 26/26), and clip length alone got 0.85.",
+    "A shortcut check: when held-out clips were zero-padded at a random position instead of at the end, the model misclassified 11 of 12 other sounds, so it had partly learnt the padding pattern. Retrained with random padding, clip repetition, background-noise padding or calls cropped to other-sound lengths, it still reached 0.95–0.98 cross-validated accuracy (24–25 of 26 held-out clips), so the two classes can be told apart by their sound.",
+    "On 40 continuous recordings from 20 cows (19.83 h, 3,552 manually annotated calls from the BovineTalk-2 reference set), with the 1.84 s window and threshold 0.95 chosen on separate calibration recordings, the detector reached median precision 0.74, recall 0.65 and F1 0.67 when a detection had to start within 1 s of a call (micro-averaged F1 0.67, 95% CI 0.61–0.73; 41.8 false positives per hour).",
+    "Under the 50% reciprocal-overlap rule used by earlier detectors on the same recordings, median precision, recall and F1 were 0.68, 0.64 and 0.61, a more even balance than the published methods, which favoured precision (YAMNet, 0.88 and 0.59) or recall (eigensounds, 0.57 and 0.73).",
+    "The MFCC + Random Forest detector matched more call onsets (median F1 0.78 vs 0.67) but drew event boundaries less accurately (with 50% overlap its median F1 was 0.54, against 0.61 for CNN14; 98.6 vs 52.6 false positives per hour) and recalled only 0.25 of low-frequency calls, against 0.56 for CNN14 (high-frequency calls: 0.82 and 0.72).",
+    "Detected events covered 128 of 1,190 minutes of audio (10.8%), while about 38% of annotated calls were missed and 27% of detections were false (onset criterion). The detector is a pre-annotation filter, not a replacement for human checking; it was trained and tested at one farm, with one breed and 71 training calls, and performance on cows it had never heard was not assessed."
+  ],
+  "key_numbers": [
+    {
+      "value": "0.97",
+      "label": "cross-validated accuracy on isolated clips (all 26 held-out clips correct)"
+    },
+    {
+      "value": "0.67",
+      "label": "event-level F1 on 19.8 h of continuous recordings (onset within ±1 s; 0.61 with 50% overlap)"
+    },
+    {
+      "value": "3,552",
+      "label": "annotated cow calls in the 40 evaluation recordings from 20 cows"
+    },
+    {
+      "value": "10.8%",
+      "label": "share of the audio covered by detections (128 of 1,190 minutes)"
+    }
+  ],
+  "featured_figure": "fig-1",
+  "related_project": "animal-wellness-ai",
+  "pdf_url": "https://teddylazebnik.com/files/mada.pdf",
+  "slug": "automated-detection-cow-calls-recordings-made-during",
+  "lang": "en",
+  "reviewed": true,
+  "extracted": {
+    "with": "pymupdf4llm 2.2, PyMuPDF 2.2",
+    "on": "2026-12-23",
+    "from": "mada.pdf",
+    "pages": 6,
+    "figures": 2,
+    "tables": 2,
+    "tables_as_images": 0,
+    "equations": 0,
+    "references": 31,
+    "reference_style": "ay",
+    "coverage": 1.0,
+    "check": [
+      "p5 drop: Comparison of continuous cattle vocalization detection methods on the BovineTalk-2 dataset"
+    ]
+  }
+}

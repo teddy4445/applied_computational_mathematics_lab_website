@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<!-- Made by tools/build_papers.py from paper.md + paper.json in this folder. Edit those, not this file. -->
+<html lang="en">
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Can AI pick out a cow&#x27;s call from the noise of a farm? | ACML</title>
+      <meta name="description" content="People who study how cows communicate still have to find each call by ear in hours of barn audio. We fine-tuned a pretrained audio neural network…">
+      <meta name="author" content="Madalina Mincu-Iorga, Dinu Gavojdian, Anna Zamansky, Teddy Lazebnik">
+      <link rel="canonical" href="https://acml.teddylazebnik.com/publications/automated-detection-cow-calls-recordings-made-during/">
+      <meta name="citation_title" content="Automated detection of cow calls in recordings made during social isolation">
+      <meta name="citation_author" content="Madalina Mincu-Iorga">
+      <meta name="citation_author_institution" content="Cattle Production Systems Laboratory, Research and Development Institute for Bovine, Balotesti, Romania">
+      <meta name="citation_author" content="Dinu Gavojdian">
+      <meta name="citation_author_institution" content="Cattle Production Systems Laboratory, Research and Development Institute for Bovine, Balotesti, Romania">
+      <meta name="citation_author" content="Anna Zamansky">
+      <meta name="citation_author_institution" content="Tech4Animals Laboratory, Information Systems Department, University of Haifa, Haifa, Israel">
+      <meta name="citation_author" content="Teddy Lazebnik">
+      <meta name="citation_author_institution" content="Information Systems Department, University of Haifa, Haifa, Israel">
+      <meta name="citation_author_institution" content="Computing Department, Jönköping University, Jönköping, Sweden">
+      <meta name="citation_publication_date" content="2026/12/22">
+      <meta name="citation_journal_title" content="Applied Animal Behaviour Science">
+      <meta name="citation_volume" content="307">
+      <meta name="citation_firstpage" content="107280">
+      <meta name="citation_doi" content="10.1016/j.applanim.2026.107280">
+      <meta name="citation_pdf_url" content="https://teddylazebnik.com/files/mada.pdf">
+      <meta name="citation_abstract_html_url" content="https://acml.teddylazebnik.com/publications/automated-detection-cow-calls-recordings-made-during/">
+      <meta name="citation_fulltext_html_url" content="https://acml.teddylazebnik.com/publications/automated-detection-cow-calls-recordings-made-during/">
+      <meta name="citation_keywords" content="Animal bioacoustics; Convolutional neural network classifier; Cow calls; Machine learning; Sounds binary classification">
+      <meta name="citation_language" content="en">
+      <meta property="og:type" content="article">
+      <meta property="og:site_name" content="Applied Computational Mathematics Laboratory">
+      <meta property="og:title" content="Can AI pick out a cow&#x27;s call from the noise of a farm?">
+      <meta property="og:description" content="People who study how cows communicate still have to find each call by ear in hours of barn audio. We fine-tuned a pretrained audio neural network…">
+      <meta property="og:url" content="https://acml.teddylazebnik.com/publications/automated-detection-cow-calls-recordings-made-during/">
+      <meta property="og:image" content="https://acml.teddylazebnik.com/publications/automated-detection-cow-calls-recordings-made-during/figures/share-fig-1.jpg">
+      <meta name="twitter:card" content="summary_large_image">
+      <meta name="twitter:title" content="Can AI pick out a cow&#x27;s call from the noise of a farm?">
+      <meta name="twitter:description" content="People who study how cows communicate still have to find each call by ear in hours of barn audio. We fine-tuned a pretrained audio neural network…">
+      <meta name="twitter:image" content="https://acml.teddylazebnik.com/publications/automated-detection-cow-calls-recordings-made-during/figures/share-fig-1.jpg">
+      <link href="/img/favicon.ico" rel="icon" type="image/x-icon">
+      <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Automated detection of cow calls in recordings made during social isolation",
+  "name": "Automated detection of cow calls in recordings made during social isolation",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Madalina Mincu-Iorga",
+      "affiliation": [
+        {
+          "@type": "Organization",
+          "name": "Cattle Production Systems Laboratory, Research and Development Institute for Bovine, Balotesti, Romania"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "name": "Dinu Gavojdian",
+      "affiliation": [
+        {
+          "@type": "Organization",
+          "name": "Cattle Production Systems Laboratory, Research and Development Institute for Bovine, Balotesti, Romania"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "name": "Anna Zamansky",
+      "affiliation": [
+        {
+          "@type": "Organization",
+          "name": "Tech4Animals Laboratory, Information Systems Department, University of Haifa, Haifa, Israel"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "name": "Teddy Lazebnik",
+      "affiliation": [
+        {
+          "@type": "Organization",
+          "name": "Information Systems Department, University of Haifa, Haifa, Israel"
+        },
+        {
+          "@type": "Organization",
+          "name": "Computing Department, Jönköping University, Jönköping, Sweden"
+        }
+      ]
+    }
+  ],
+  "datePublished": "2026-12-22",
+  "url": "https://acml.teddylazebnik.com/publications/automated-detection-cow-calls-recordings-made-during/",
+  "mainEntityOfPage": "https://acml.teddylazebnik.com/publications/automated-detection-cow-calls-recordings-made-during/",
+  "abstract": "Machine learning (ML) techniques are increasingly being used in cattle vocal communication research, addressing a wide range of tasks, such as distinguishing between high and low frequency calls, identifying ingestive behaviour sounds or classifying calls like oestrus and coughs. Nevertheless, although some studies have addressed cattle sound classification from background noise, detection of cow sounds from large on-farm recordings remains limited, highlighting the need for annotated vocalization datasets. In this study, we developed an ML-based model for detecting candidate cattle vocalizations in continuous recordings from individually isolated dairy cows at one experimental farm. We fine-tuned the pretrained Wavegram-Logmel-CNN14 audio model as a binary classifier of cow calls versus other sounds, using 71 manually segmented calls and 64 other farm sounds, and applied it with a sliding window to continuous recordings. The classifier reached 0.97 accuracy in cross-validation and classified all 26 held-out clips correctly. Window length and decision threshold were selected on separate calibration recordings. On 19.8 h of publicly annotated recordings from 20 cows (3552 calls), detection reached an event-level F1 of 0.67 (95% CI 0.61–0.73) with an onset tolerance of ±1 s and 0.61 (0.54–0.67) with 50% reciprocal overlap, the criterion used for previously published detectors on the same recordings. Recall was lower for low-frequency than for high-frequency calls. Using the proposed model can potentially reduce the time required for annotating vocalization datasets, enhancing efficiency in sound data processing. Moreover, by enabling the automatic detection of vocal indicators linked to emotional states, it supports the development of behaviour-based tools for welfare monitoring. The accuracy of vocalization onset and offset boundaries and performance on simultaneous vocalizations from multiple cows were not evaluated.",
+  "description": "People who study how cows communicate still have to find each call by ear in hours of barn audio. We fine-tuned a pretrained audio neural network…",
+  "image": "https://acml.teddylazebnik.com/publications/automated-detection-cow-calls-recordings-made-during/figures/share-fig-1.jpg",
+  "keywords": "Animal bioacoustics, Convolutional neural network classifier, Cow calls, Machine learning, Sounds binary classification",
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "DOI",
+    "value": "10.1016/j.applanim.2026.107280"
+  },
+  "sameAs": "https://doi.org/10.1016/j.applanim.2026.107280",
+  "isPartOf": {
+    "@type": "PublicationIssue",
+    "issueNumber": "",
+    "isPartOf": {
+      "@type": "PublicationVolume",
+      "volumeNumber": "307",
+      "isPartOf": {
+        "@type": "Periodical",
+        "name": "Applied Animal Behaviour Science"
+      }
+    }
+  },
+  "about": "Machine Learning",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://teddylazebnik.com/files/mada.pdf",
+    "encodingFormat": "application/pdf"
+  }
+}
+      </script>
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+      <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+      <link href="/css/styles.css" rel="stylesheet">
+      <link href="/css/videos.css" rel="stylesheet">
+      <link href="/css/tailwind.css" rel="stylesheet">
+      <link href="/css/paper.css" rel="stylesheet">
+      
+   </head>
+   <body class="bg-gray-50 font-['Inter']">
+
+  <!-- Navbar -->
+  <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 bg-transparent backdrop-blur-md border-b border-gray-100/30">
+    <div class="max-w-7xl mx-auto px-6 flex justify-between items-center h-20">
+      <div class="flex items-center gap-2">
+        <a href="/" aria-label="ACML home"><img src="/img/logo.png" alt="Applied Computational Mathematics Laboratory logo" width="100" height="58"></a>
+      </div>
+      <div class="hidden md:flex items-center">
+        <div class="flex space-x-1 bg-gray-50 rounded-full p-1 mr-6">
+          <a href="/" class="nav-link px-6 py-2 rounded-full text-gray-700 hover:text-primary transition font-medium text-sm">Home</a>
+          <a href="/team.html" class="nav-link px-6 py-2 rounded-full text-gray-700 hover:text-primary transition font-medium text-sm">Our Team</a>
+          <a href="/projects.html" class="nav-link px-6 py-2 rounded-full text-gray-700 hover:text-primary transition font-medium text-sm">Projects</a>
+          <a href="/publications.html" class="nav-link px-6 py-2 rounded-full text-primary transition font-medium text-sm">Publications</a>
+          <a href="/tools.html" class="nav-link px-6 py-2 rounded-full text-gray-700 hover:text-primary transition font-medium text-sm">Tools</a>
+          <a href="/courses.html" class="nav-link px-6 py-2 rounded-full text-gray-700 hover:text-primary transition font-medium text-sm">Courses</a>
+        </div>
+        <a href="/#contact" class="bg-primary text-white px-6 py-2 rounded-full hover:bg-primary/90 transition font-medium text-sm">Contact Us</a>
+      </div>
+      <button id="menu-btn" class="md:hidden w-10 h-10 flex items-center justify-center bg-gray-50 rounded-lg hover:bg-gray-100" aria-label="Open menu">
+        <i class="ri-menu-line text-xl"></i>
+      </button>
+    </div>
+    <div id="mobile-menu" class="max-h-0 overflow-hidden md:hidden bg-white border-t border-gray-200 transition-all duration-500 ease-in-out">
+      <a href="/" class="block px-6 py-3 text-gray-700 hover:text-primary">Home</a>
+      <a href="/team.html" class="block px-6 py-3 text-gray-700 hover:text-primary">Our Team</a>
+      <a href="/projects.html" class="block px-6 py-3 text-gray-700 hover:text-primary">Projects</a>
+      <a href="/publications.html" class="block px-6 py-3 text-gray-700 hover:text-primary">Publications</a>
+      <a href="/tools.html" class="block px-6 py-3 text-gray-700 hover:text-primary">Tools</a>
+      <a href="/courses.html" class="block px-6 py-3 text-gray-700 hover:text-primary">Courses</a>
+      <a href="/#contact" class="block px-6 py-3 m-4 bg-primary text-white rounded-md text-center hover:bg-primary/90">Contact Us</a>
+    </div>
+  </nav>
+  <div class="h-20"></div>
+
+  <main class="paper-page">
+    <header class="paper-hero">
+      <div class="paper-wrap">
+        <nav class="paper-crumbs" aria-label="Breadcrumb">
+          <a href="/publications.html">Publications</a><i class="ri-arrow-right-s-line" aria-hidden="true"></i><span data-pagefind-filter="Topic">Machine Learning</span>
+        </nav>
+        <p class="paper-kicker"><span><em>Applied Animal Behaviour Science</em> · 22 December 2026</span></p>
+        <h1 class="paper-title" data-pagefind-meta="title" data-pagefind-filter="Year:2026">Automated detection of cow calls in recordings made during social isolation</h1>
+        <p class="paper-authors"><span class="author">Madalina Mincu-Iorga<sup>1</sup><span class="corr" title="Corresponding author">*</span></span>, <span class="author">Dinu Gavojdian<sup>1</sup></span>, <span class="author">Anna Zamansky<sup>2</sup></span>, <span class="author"><a class="is-lab" href="/team.html" title="ACML team member">Teddy Lazebnik</a><sup>3,4</sup></span></p>
+        <details class="paper-affils"><summary>Affiliations</summary><ol><li value="1">Cattle Production Systems Laboratory, Research and Development Institute for Bovine, Balotesti, Romania</li><li value="2">Tech4Animals Laboratory, Information Systems Department, University of Haifa, Haifa, Israel</li><li value="3">Information Systems Department, University of Haifa, Haifa, Israel</li><li value="4">Computing Department, Jönköping University, Jönköping, Sweden</li></ol></details>
+        <div class="paper-actions">
+          <a class="paper-btn paper-btn-primary" href="https://teddylazebnik.com/files/mada.pdf" target="_blank" rel="noopener"><i class="ri-file-pdf-2-line" aria-hidden="true"></i>Download PDF</a>
+          <a class="paper-btn" href="#abstract"><i class="ri-article-line" aria-hidden="true"></i>Read the paper</a>
+          <a class="paper-btn" href="#video"><i class="ri-play-circle-line" aria-hidden="true"></i>Video</a>
+          <button type="button" class="paper-btn" data-dialog="cite-dialog"><i class="ri-double-quotes-l" aria-hidden="true"></i>Cite</button>
+          <a class="paper-btn" href="https://doi.org/10.1016/j.applanim.2026.107280" target="_blank" rel="noopener"><i class="ri-external-link-line" aria-hidden="true"></i>Journal page</a>
+          <button type="button" class="paper-btn paper-btn-quiet" id="share-btn"><i class="ri-share-line" aria-hidden="true"></i><span>Share</span></button>
+        </div>
+        <div class="lab-authors"><span class="lab-authors-label">ACML authors</span><a class="lab-chip" href="/team.html"><img src="/img/lab/teddy.webp" alt="" width="32" height="32" loading="lazy"><span><strong>Teddy Lazebnik</strong><small>PI</small></span></a></div>
+      </div>
+    </header>
+
+    <section class="paper-glance" aria-labelledby="glance-title" data-pagefind-body><div class="paper-wrap"><div class="glance-card"><div class="glance-text"><h2 id="glance-title" class="glance-label"><i class="ri-lightbulb-flash-line" aria-hidden="true"></i>The paper at a glance</h2><p class="glance-summary">People who study how cows communicate still have to find each call by ear in hours of barn audio. We fine-tuned a pretrained audio neural network (Wavegram-Logmel-CNN14) to tell cow calls apart from other farm sounds, such as metal clanging, flies, birds, dung and human voices, using 71 calls and 64 other sounds from recordings of 20 dairy cows made during social isolation at one experimental farm in Romania, and then slid it along continuous recordings. It sorted isolated clips almost perfectly (0.97 cross-validated accuracy, and all 26 held-out clips right). On 19.8 hours of independently annotated recordings with 3,552 calls, it found calls with an event-level F1 of 0.67 when a detection had to start within 1 second of a call, or 0.61 under the stricter 50%-overlap rule used for earlier detectors on the same recordings, with a more even balance of precision and recall than the published methods. Its detections covered about 11% of the audio, so it can work as a first-pass filter for annotators, but about 38% of calls were missed and people still need to check the output.</p><div class=glance-stats><div class="stat"><span class="stat-value">0.97</span><span class="stat-label">cross-validated accuracy on isolated clips (all 26 held-out clips correct)</span></div><div class="stat"><span class="stat-value">0.67</span><span class="stat-label">event-level F1 on 19.8 h of continuous recordings (onset within ±1 s; 0.61 with 50% overlap)</span></div><div class="stat"><span class="stat-value">3,552</span><span class="stat-label">annotated cow calls in the 40 evaluation recordings from 20 cows</span></div><div class="stat"><span class="stat-value">10.8%</span><span class="stat-label">share of the audio covered by detections (128 of 1,190 minutes)</span></div></div><h3 class=glance-sub>Key findings</h3><ul class=glance-findings><li>The fine-tuned CNN14 classified 106 of 109 clips correctly in 5-fold cross-validation (accuracy 0.97, 95% CI 0.92–0.99; MCC 0.95; three missed calls and no false alarms) and all 26 held-out clips (14 calls, 12 other sounds). A simple MFCC + Random Forest baseline did as well on clips (108/109; 26/26), and clip length alone got 0.85.</li><li>A shortcut check: when held-out clips were zero-padded at a random position instead of at the end, the model misclassified 11 of 12 other sounds, so it had partly learnt the padding pattern. Retrained with random padding, clip repetition, background-noise padding or calls cropped to other-sound lengths, it still reached 0.95–0.98 cross-validated accuracy (24–25 of 26 held-out clips), so the two classes can be told apart by their sound.</li><li>On 40 continuous recordings from 20 cows (19.83 h, 3,552 manually annotated calls from the BovineTalk-2 reference set), with the 1.84 s window and threshold 0.95 chosen on separate calibration recordings, the detector reached median precision 0.74, recall 0.65 and F1 0.67 when a detection had to start within 1 s of a call (micro-averaged F1 0.67, 95% CI 0.61–0.73; 41.8 false positives per hour).</li><li>Under the 50% reciprocal-overlap rule used by earlier detectors on the same recordings, median precision, recall and F1 were 0.68, 0.64 and 0.61, a more even balance than the published methods, which favoured precision (YAMNet, 0.88 and 0.59) or recall (eigensounds, 0.57 and 0.73).</li><li>The MFCC + Random Forest detector matched more call onsets (median F1 0.78 vs 0.67) but drew event boundaries less accurately (with 50% overlap its median F1 was 0.54, against 0.61 for CNN14; 98.6 vs 52.6 false positives per hour) and recalled only 0.25 of low-frequency calls, against 0.56 for CNN14 (high-frequency calls: 0.82 and 0.72).</li><li>Detected events covered 128 of 1,190 minutes of audio (10.8%), while about 38% of annotated calls were missed and 27% of detections were false (onset criterion). The detector is a pre-annotation filter, not a replacement for human checking; it was trained and tested at one farm, with one breed and 71 training calls, and performance on cows it had never heard was not assessed.</li></ul></div><figure class="glance-figure"><a href="#fig-1"><img src="figures/fig-1.webp" width="1612" height="1580" alt="Fig. 1. Examples of spectrograms of original environmental sounds: (a) defecation, (b) fly buzzing, (c) human voice and (d) metal clanging, alongside cow vocalizations including a high-frequency call (e) and a low-frequency call (f) (created with Praat.org)."></a><figcaption><strong>Fig. 1.</strong> Examples of spectrograms of original environmental sounds: (a) defecation, (b) fly buzzing, (c) human voice and (d) metal clanging, alongside cow vocalizations including a high-frequency call (e) and a low-frequency call (f) (created with Praat.org). <a href="#fig-1">See it in the paper</a></figcaption></figure></div></div></section>
+
+    <div class="paper-wrap paper-layout">
+      <aside class="paper-aside">
+        <form class="paper-search" action="/publications.html" method="get" role="search">
+          <label for="paper-q" class="aside-title">Search all our papers</label>
+          <div class="paper-search-box"><i class="ri-search-line" aria-hidden="true"></i><input id="paper-q" name="q" type="search" placeholder="e.g. Thompson sampling" autocomplete="off"></div>
+        </form>
+        <nav class="paper-toc" aria-label="On this page">
+          <p class="aside-title">On this page</p>
+          <ol>
+<li><a href="#abstract">Abstract</a></li>
+<li><a href="#video">Video</a></li>
+<li><a href="#1-introduction">1. Introduction</a></li>
+<li><a href="#2-material-and-methods">2. Material and methods</a></li><li class="toc-sub"><a href="#21-study-site-subjects-and-vocalization-recordings">2.1. Study site, subjects and vocalization recordings</a></li><li class="toc-sub"><a href="#22-data-annotation-and-preparation">2.2. Data annotation and preparation</a></li><li class="toc-sub"><a href="#23-model-development-and-detection-strategy">2.3. Model development and detection strategy</a></li>
+<li><a href="#3-results">3. Results</a></li>
+<li><a href="#4-discussion">4. Discussion</a></li>
+<li><a href="#5-conclusion">5. Conclusion</a></li>
+<li><a href="#credit-authorship-contribution-statement">CRediT authorship contribution statement</a></li>
+<li><a href="#funding">Funding</a></li>
+<li><a href="#declaration-of-competing-interest">Declaration of Competing Interest</a></li>
+<li><a href="#acknowledgements">Acknowledgements</a></li>
+<li><a href="#appendix-a-supporting-information">Appendix A. Supporting information</a></li>
+<li><a href="#article-notes">Article notes</a></li>
+<li><a href="#references">References</a></li>
+          </ol>
+        </nav>
+        <div class="paper-info">
+          <p class="aside-title">Article information</p>
+          <dl><div><dt>Journal</dt><dd>Applied Animal Behaviour Science 307: 107280</dd></div><div><dt>Published</dt><dd><time datetime="2026-12-22">22 December 2026</time></dd></div><div><dt>DOI</dt><dd><a href="https://doi.org/10.1016/j.applanim.2026.107280" target="_blank" rel="noopener">10.1016/j.applanim.2026.107280</a></dd></div></dl>
+        </div>
+      </aside>
+
+      <article class="paper-body" id="full-text" data-pagefind-body>
+        <details class="paper-toc-mobile" data-pagefind-ignore>
+          <summary>On this page</summary>
+          <ol>
+<li><a href="#abstract">Abstract</a></li>
+<li><a href="#video">Video</a></li>
+<li><a href="#1-introduction">1. Introduction</a></li>
+<li><a href="#2-material-and-methods">2. Material and methods</a></li><li class="toc-sub"><a href="#21-study-site-subjects-and-vocalization-recordings">2.1. Study site, subjects and vocalization recordings</a></li><li class="toc-sub"><a href="#22-data-annotation-and-preparation">2.2. Data annotation and preparation</a></li><li class="toc-sub"><a href="#23-model-development-and-detection-strategy">2.3. Model development and detection strategy</a></li>
+<li><a href="#3-results">3. Results</a></li>
+<li><a href="#4-discussion">4. Discussion</a></li>
+<li><a href="#5-conclusion">5. Conclusion</a></li>
+<li><a href="#credit-authorship-contribution-statement">CRediT authorship contribution statement</a></li>
+<li><a href="#funding">Funding</a></li>
+<li><a href="#declaration-of-competing-interest">Declaration of Competing Interest</a></li>
+<li><a href="#acknowledgements">Acknowledgements</a></li>
+<li><a href="#appendix-a-supporting-information">Appendix A. Supporting information</a></li>
+<li><a href="#article-notes">Article notes</a></li>
+<li><a href="#references">References</a></li>
+          </ol>
+        </details>
+        <section id="abstract" class="paper-abstract">
+          <h2 id="abstract-heading">Abstract</h2>
+          <p>Machine learning (ML) techniques are increasingly being used in cattle vocal communication research, addressing a wide range of tasks, such as distinguishing between high and low frequency calls, identifying ingestive behaviour sounds or classifying calls like oestrus and coughs. Nevertheless, although some studies have addressed cattle sound classification from background noise, detection of cow sounds from large on-farm recordings remains limited, highlighting the need for annotated vocalization datasets. In this study, we developed an ML-based model for detecting candidate cattle vocalizations in continuous recordings from individually isolated dairy cows at one experimental farm. We fine-tuned the pretrained Wavegram-Logmel-CNN14 audio model as a binary classifier of cow calls versus other sounds, using 71 manually segmented calls and 64 other farm sounds, and applied it with a sliding window to continuous recordings. The classifier reached 0.97 accuracy in cross-validation and classified all 26 held-out clips correctly. Window length and decision threshold were selected on separate calibration recordings. On 19.8 h of publicly annotated recordings from 20 cows (3552 calls), detection reached an event-level F1 of 0.67 (95% CI 0.61–0.73) with an onset tolerance of ±1 s and 0.61 (0.54–0.67) with 50% reciprocal overlap, the criterion used for previously published detectors on the same recordings. Recall was lower for low-frequency than for high-frequency calls. Using the proposed model can potentially reduce the time required for annotating vocalization datasets, enhancing efficiency in sound data processing. Moreover, by enabling the automatic detection of vocal indicators linked to emotional states, it supports the development of behaviour-based tools for welfare monitoring. The accuracy of vocalization onset and offset boundaries and performance on simultaneous vocalizations from multiple cows were not evaluated.</p>
+        </section>
+        <section id="video" class="paper-video" data-pagefind-ignore><h2>Watch the explainer</h2><div class="paper-video-card is-short"><div class="yt-player yt-9x16" data-yt-id="ucIAxBQIj_Q" data-yt-title="Moo or Clang? An AI That Finds Cow Calls in Hours of Barn Audio"><a class="yt-play" href="https://www.youtube.com/shorts/ucIAxBQIj_Q" aria-label="Play video: Moo or Clang? An AI That Finds Cow Calls in Hours of Barn Audio"><img src="https://i.ytimg.com/vi/ucIAxBQIj_Q/sddefault.jpg" data-yt-fallbacks="https://i.ytimg.com/vi/ucIAxBQIj_Q/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="yt-play-icon" aria-hidden="true"><i class="ri-play-fill"></i></span></a></div><div class="paper-video-text"><p class="paper-video-title">Moo or Clang? An AI That Finds Cow Calls in Hours of Barn Audio</p><p>Cow calls carry clues about how a cow feels, but finding them in hours of noisy barn audio takes careful listening. An audio AI fine-tuned on just 71 calls and 64 other farm sounds got all 26 test clips right. On 19.8 hours of recordings with 3,552 marked calls, it found 62% of the calls, 73% of its alarms were real, and its alarms covered about a tenth of the audio. It missed more low-pitched calls and comes from one farm, so people still check its work.</p><p class="paper-video-more"><a href="/videos.html#v-ucIAxBQIj_Q">More videos from the lab</a> · <a href="https://www.youtube.com/shorts/ucIAxBQIj_Q" target="_blank" rel="noopener">Watch on YouTube</a></p></div></div></section>
+        
+<div class="paper-text">
+<h2 id="1-introduction">1. Introduction</h2>
+<p>Transmission of information between individuals of one or different species to elicit specific behaviours involves a full range of signals including acoustic, visual, chemical, electrical and tactile (<a class="cite-ay" href="#ref-24">Stevens, 2013</a>; <a class="cite-ay" href="#ref-12">Laidre and Johnstone, 2013</a>; <a class="cite-ay" href="#ref-17">Penar et al., 2020</a>). From a biological point of view, mammalian vocalizations are controlled by a cortical–subcortical network, integrated with motivational and emotional inputs from the midbrain periaqueductal gray area (<a class="cite-ay" href="#ref-8">Hage, 2010</a>). Another relevant framework in this context, is the polyvagal theory in mammals, which states that coordinated activity between audition and vocalization allows the expression and perception of emotional states (<a class="cite-ay" href="#ref-18">Porges and Lewis, 2010</a>). Vocal behaviour studies provide a valuable tool for investigating both the physiological and psychological functioning of mammals (<a class="cite-ay" href="#ref-30">Watts and Stookey, 2000</a>). Despite its importance, currently analysing large behavioural datasets, especially in experimental settings, requires rapid and efficient annotation, as the current methods are both time and labor intensive (<a class="cite-ay" href="#ref-23">Steinfath et al., 2021</a>). The manual labelling process itself is time and resource demanding, as it relies on expert knowledge, slow manual labor and is prone to human error (<a class="cite-ay" href="#ref-29">Tullo et al., 2013</a>). To mitigate these limitations, several studies have incorporated citizen science approaches to assist with annotation tasks (Mac <a class="cite-ay" href="#ref-13">Aodha et al., 2018</a>). Even better, Machine Learning (ML) models are progressively applied in bioacoustics research (<a class="cite-ay" href="#ref-3">Bianco et al., 2019</a>, <a class="cite-ay" href="#ref-21">Shiu et al., 2020</a>, <a class="cite-ay" href="#ref-26">Stowell, 2022</a>) and have been shown to perform well in identifying target animal species (e.g., marine mammals: <a class="cite-ay" href="#ref-2">Bermant et al., 2019</a>; <a class="cite-ay" href="#ref-14">Madhusudhana et al., 2020</a>; birds: <a class="cite-ay" href="#ref-20">Priyadarshani et al., 2018</a>; <a class="cite-ay" href="#ref-27">Stowell et al., 2019</a>; bats: Mac <a class="cite-ay" href="#ref-13">Aodha et al., 2018</a>; mosquitos: <a class="cite-ay" href="#ref-9">Khalighifar et al., 2022</a>), call types (e.g., bird call types: Bravo <a class="cite-ay" href="#ref-4">Sanchez et al., 2021</a>) in addition to group-level differences within target animal species (e.g., killer whale pods: <a class="cite-ay" href="#ref-31">Zhang et al., 2019</a>). In the context of cloven-hoofed ruminants, the application of ML techniques has grown considerably, particularly in bioacoustics research. These methods have been used to differentiate between high- and low-frequency calls, detect ingestive sounds and classify specific vocalizations such as oestrus calls or coughing. Nevertheless, the automatic discrimination between cow calls and other sounds is still not fully resolved, underlining the need for large, well-annotated datasets focused on extracting relevant cattle vocalizations, given that vocal behaviour in this species remains insufficiently understood (<a class="cite-ay" href="#ref-30">Watts and Stookey, 2000</a>). Moreover, farm environments introduce additional challenges due to background noise generated by equipment, which can interfere with acoustic recordings (<a class="cite-ay" href="#ref-25">Stöter et al., 2018</a>). In this regard, advanced computational approaches, including deep learning, data mining and signal processing, are increasingly recognized as essential tools for improving bioacoustics analyses (<a class="cite-ay" href="#ref-6">Ganchev, 2017</a>; <a class="cite-ay" href="#ref-26">Stowell, 2022</a>). Among all, convolutional neural networks (CNNs) are considered to have the highest performance in this category (<a class="cite-ay" href="#ref-10">Knight et al., 2017</a>; <a class="cite-ay" href="#ref-19">Prince et al., 2019</a>; <a class="cite-ay" href="#ref-15">Marchal et al., 2022</a>). One example is the Wavegram-Logmel-CNN that combines raw waveform processing and log-mel spectrogram representation, conveying into a dual-branch neural network (<a class="cite-ay" href="#ref-11">Kong et al., 2020</a>). To this end, the main objective of this study was to develop a model for cattle vocalization detection, while filtering out unwanted environmental sounds (e.g., metal clanging, fly buzzing, birds, defecation/urination and human voices) from livestock audio recordings and to evaluate its transfer from segment-level classification to vocalization detection in continuous farm recordings. Dragne et al. (<a class="cite-ay" href="#ref-5">2026</a>) compared spectrogram cross-correlation, PCA-based eigensounds and pretrained YAMNet embeddings for detecting cattle vocalizations, reporting different precision–recall trade-offs across the methods. The present study examines a complementary supervised approach: a binary classifier is trained on labelled examples of cattle vocalizations and other sounds, then applied to continuous recordings using a sliding window. By including labelled examples of both target and non-target sounds, the classifier learns patterns that distinguish the two classes. We evaluated this approach on the same BovineTalk-2 recordings and reference annotations, which allows a direct comparison with the published methods.</p>
+<h2 id="2-material-and-methods">2. Material and methods</h2>
+<p>Experimental procedures and protocols were reviewed and approved by the Ethical Committee from the Research and Development Institute for Bovine, Balotesti, Romania (approval no. 0027, issued on July 11, 2022).</p>
+<h3 id="21-study-site-subjects-and-vocalization-recordings">2.1. Study site, subjects and vocalization recordings</h3>
+<p>The study was conducted at the experimental farm of the Research and Development Institute for Bovine in Balotesti, Romania. The raw audio recordings were collected from 20 multiparous dairy cows (Holstein-Friesian strain), each individually recorded for 4 h post-milking while tethered in identical barns. Recordings were made during social isolation. All the information about the experimental approach is described in detail in Gavojdian et al. (<a class="cite-ay" href="#ref-7">2024</a>). In short, the animals were of similar age (lactations II–III), body weight and stage of lactation and were housed in a tie-stall system with access to outdoor paddocks, receiving a controlled diet and <em>ad libitum</em> water. Vocalizations were recorded using two directional microphones (Sennheiser MKH416-P48U3) positioned 5–6 m from the animals, ensuring high-quality recordings.</p>
+<h3 id="22-data-annotation-and-preparation">2.2. Data annotation and preparation</h3>
+<p>The complete cow dataset used in this study is publicly available in online repositories (<a class="cite-ay" href="#ref-7">Gavojdian et al., 2024</a>; <a href="https://gitlab.com/is-annazam/bovinetalk" target="_blank" rel="noopener">https://gitlab.com/is-annazam/bovinetalk</a>). Positive examples were 71 cow calls drawn at random (seed 42) from a collection of 1146 calls manually segmented from these recordings (3–4 calls per cow; 67 high-frequency and 4 low-frequency calls). Each drawn call was located in the long recordings by normalised cross-correlation; calls originating within the evaluation files (n = 21) or that could not be located (n = 1) were replaced by the next randomly ordered call of the same cow. Negative examples were drawn from the 80 other-sound clips (metal clanging, fly buzzing, bird calls, defecation/urination and human voice (<a class="xref" href="#fig-1">Fig. 1</a>); available in the data repository). After removal of three near-duplicates, 64 clips were selected by stratified random sampling (seed 42): 26 metal clanging, 19 fly buzzing, 12 bird calls, 6 defecation/urination and 1 human voice (Supplementary Table S1). Calls lasted 1.61 ± 0.35 s (range 1.01–2.47 s) and other sounds 0.92 ± 0.41 s (range 0.28–1.96 s). No denoising, filtering, amplitude normalisation or silence removal was applied to either class. The present study uses the raw recordings originally collected in Gavojdian et al. (<a class="cite-ay" href="#ref-7">2024</a>) but addresses a different research objective. While environmental sounds were excluded from the analyses in the previous study, here they were specifically included to develop a Wavegram-Logmel-CNN model for distinguishing cow vocalizations from environmental sounds and for subsequent detection in continuous recordings. These analyses were not performed in Gavojdian et al. (<a class="cite-ay" href="#ref-7">2024</a>).</p>
+<figure id="fig-1">
+<a class="fig-zoom" href="figures/fig-1.webp" aria-label="Open the figure full size"><img src="figures/fig-1.webp" width="619" height="607" alt="Spectrograms of farm sounds: (a) defecation, (b) fly buzzing, (c) human voice, (d) metal clanging, and cow calls: (e) a high-frequency call, (f) a low-frequency call" loading="lazy" decoding="async"></a>
+<figcaption><strong>Fig. 1.</strong> Examples of spectrograms of original environmental sounds: (a) defecation, (b) fly buzzing, (c) human voice and (d) metal clanging, alongside cow vocalizations including a high-frequency call (e) and a low-frequency call (f) (created with Praat.org).</figcaption>
+</figure>
+
+<h3 id="23-model-development-and-detection-strategy">2.3. Model development and detection strategy</h3>
+<p>For the binary classification of cow calls and environmental sounds, we adopted the Wavegram-Logmel-CNN (<a class="cite-ay" href="#ref-11">Kong et al., 2020</a>), implemented in Python using the PyTorch framework, as a pre-trained audio model and fine-tuned it using our data. Calls were stored at 44.1 or 48 kHz and other sounds and continuous recordings at 48 kHz (44.1 kHz for cow 6604); all audio was converted to mono and resampled to 32 kHz, the sampling rate of the pretrained model, with band-limited (soxr) resampling. The input size was 59,030 signal samples (1.84 s). Clips shorter than this target length were zero-padded at the end, whereas clips longer than the target length were truncated after sample 59,030. Clips already matching the target length were used without modification. The 527-class AudioSet output layer was replaced by a single logit and all layers were trained (Adam optimizer, learning rate 10⁻⁴ with exponential decay of 0.95 per epoch, weight decay 10⁻⁴, binary cross-entropy loss, 20 epochs, batch size 8). We used a common method of splitting the data into training and testing cohorts, with 80% used for training and the remaining 20% for testing. For the training cohort, we used k-fold cross-validation with k = 5 to ensure model robustness. Due to the relatively small cohort size, we ensured that the distribution of the target variable was preserved across the training and testing cohorts as well as each split of the cross-validation. We then used this classifier with a sliding window technique for the detection of cow sounds in raw audio files. For segment-level classification, the complete curated dataset comprised 135 isolated audio clips, including 71 vocalizations and 64 other sounds. The dataset was divided into a model-development set of 109 clips (57 vocalizations and 52 other sounds) and an independent held-out test set of 26 clips (14 vocalizations and 12 other sounds). The held-out test set was not used during model development or cross-validation. The validation folds contained 22, 22, 22, 22, and 21 clips, respectively. As a conventional baseline, an MFCC-based Random Forest classifier (means and standard deviations of 20 MFCCs computed on the unpadded clips; 500 trees) was evaluated using the same stratified cross-validation framework and held-out set. Its performance was compared with that of the fully fine-tuned Wavegram-Logmel-CNN to assess whether the deep learning architecture provided an advantage over a simpler acoustic-feature-based classifier. To test whether the classifier relied on clip duration or padding rather than on acoustic content, we (i) fitted a logistic regression on clip duration alone, (ii) evaluated the trained model on held-out clips zero-padded at a random position, repeated to fill the input, padded with background noise from call-free recording segments, or (for calls) cropped to durations drawn from the other-sound clips, and (iii) retrained the model with each of these four input constructions, re-sampled at every epoch. Three window lengths were considered for detection: 0.92, 1.84 and 2.77 s, i.e. 0.5 × , 1 × and 1.5 × the mean duration (1.84 ± 0.43 s) of 71 calls annotated in an earlier subset of these recordings. Consecutive windows overlapped by 50%, resulting in hop sizes of 0.46, 0.92, and 1.38 s, respectively. Window length and decision threshold were selected jointly on five annotated calibration recordings from two cows (2126_3 and 2400_5–8; 2.3 h, 291 reference calls after excluding two intervals that contained training clips), which do not overlap the evaluation files, by maximising pooled event-level F1 over thresholds of 0.30–0.95 (step 0.05) and 0.96–0.99 (step 0.01). The selected configuration was then applied once to the evaluation recordings. The MFCC + Random Forest classifier was applied as a second detector with the same procedure. Temporally overlapping positive windows were merged to form candidate events. Detected events were matched one-to-one to reference calls under two criteria: (i) onset of a detected event falling between 1 s before the onset and 1 s after the offset of a reference call (greedy matching in temporal order), which reflects the 0.92-s hop of the detector and the 1-s resolution of the reference annotations and suits semi-automated annotation, and (ii) 50% reciprocal overlap, the criterion used by Dragne et al. (<a class="cite-ay" href="#ref-5">2026</a>). Results for any temporal overlap are given in Supplementary Table S2. Unmatched candidate events were counted as false positives, and unmatched annotations as false negatives. No additional gap-merging or minimum-duration filters were applied. Review load was quantified as the proportion of recording time covered by detected events. Continuous detection was evaluated on the publicly available BovineTalk-2 reference annotations released with Dragne et al. (<a class="cite-ay" href="#ref-5">2026</a>). The evaluation included the 20 cows represented in BovineTalk-2: 0096, 0586, 1882, 1884, 2112, 2122, 2124, 2126, 2134, 2400, 3872, 3876, 5102, 5382, 5420, 5444, 6604, 9238, 9244 and 9245. For each cow, files _1 and _2 were used, except for cow 5382, for which files _2 and _3 were used because _1 was unavailable. All 40 selected files were included in the evaluation, totalling 19.83 h and 3552 manually annotated vocalizations. We used the existing manually annotated BovineTalk-2 reference events from Dragne et al. (<a class="cite-ay" href="#ref-5">2026</a>), rather than generating annotations from CNN14 predictions. Start and stop times were recorded at 1-s resolution. One malformed annotation row was omitted during parsing. These annotations were produced for Dragne et al. (<a class="cite-ay" href="#ref-5">2026</a>), independently of the present detector. All 71 training calls originated outside the evaluation files. The same cross-correlation search found 6 of the 64 other-sound clips in the evaluation files (r ≥ 0.80: two metal clangs, r = 0.99 and 0.88, and four fly-buzz clips, r = 0.82–0.84) and five were development clips of 0.3–1.1 s. For continuous detection, recordings were scanned with the selected window and a hop of half its length; windows with a predicted probability above the decision threshold were labelled positive and overlapping positive windows were merged into events. Per-cow precision, recall and F1 are summarised as median and interquartile range (IQR). Micro-averaged metrics are reported with 95% confidence intervals from a cluster bootstrap over cows (10,000 resamples, percentile intervals), which accounts for the dependence of events within animals. Per-cow F1 of the two detectors was compared with the Wilcoxon signed-rank test. Recall by call type was computed for the 316 reference calls (243 HFC, 73 LFC) that coincided with located clips of known type from the segmented call collection. Proportions for clip classification and call-type recall are reported with Wilson 95% confidence intervals.</p>
+<h2 id="3-results">3. Results</h2>
+<p><a class="xref" href="#table-1">Table 1</a> summarizes the performance metrics of the binary classification model. In cross-validation, the fine-tuned CNN14 classified 106 of 109 clips correctly (accuracy 0.97, 95% CI 0.92–0.99; MCC 0.95; three missed calls and no false positives) and classified all 26 held-out clips correctly (1.00, 0.87–1.00). The MFCC + Random Forest baseline performed similarly (108/109 in cross-validation; 26/26 held-out), whereas clip duration alone classified 0.85 of cross-validation clips and 19 of 26 held-out clips correctly. When held-out clips were zero-padded at a random position instead of at the end, the CNN14 trained with end padding misclassified 11 of 12 other sounds, and when calls were cropped to the durations of other sounds it missed 5 of 14 calls, indicating that the model had partly learnt the padding pattern. Models retrained with randomised zero-padding, clip repetition, background-noise padding or duration-matched calls, which do not offer this cue, reached cross-validation accuracies of 0.95–0.98 and classified 24–25 of 26 held-out clips correctly (<a class="xref" href="#table-1">Table 1</a>), showing that the two classes can be separated on acoustic content.</p>
+<figure class="table-figure" id="table-1">
+<figcaption><strong>Table 1</strong> Clip classification by CNN14 trained with different input constructions and by two baselines.</figcaption>
+<div class="table-scroll"><table><tr><th>Classifier (input construction)</th><th>Cross-validation accuracy, n = 109 (95% CI);<br/>held-out correct, n = 26</th></tr><tr><td>CNN14, end zero-padding (final model)</td><td>0.97 (0.92–0.99); 26/26</td></tr><tr><td>CNN14, zero-padding at random position</td><td>0.97 (0.92–0.99); 25/26</td></tr><tr><td>CNN14, clip repetition</td><td>0.98 (0.94–0.99); 24/26</td></tr><tr><td>CNN14, background-noise padding</td><td>0.95 (0.90–0.98); 24/26</td></tr><tr><td>CNN14, calls cropped to other-sound durations</td><td>0.98 (0.94–0.99); 25/26</td></tr><tr><td>MFCC + Random Forest</td><td>0.99 (0.95–1.00); 26/26</td></tr><tr><td>Logistic regression on clip duration</td><td>0.85 (0.77–0.91); 19/26</td></tr></table></div>
+
+</figure>
+
+<p>On the calibration recordings, the 1.84-s window with threshold 0.95 gave the highest F1 for CNN14 under both matching criteria (0.66 with the onset criterion and 0.65 with 50% reciprocal overlap) and was applied to the evaluation recordings (<a class="xref" href="#fig-2">Fig. 2</a>).</p>
+<figure id="fig-2">
+<a class="fig-zoom" href="figures/fig-2.webp" aria-label="Open the figure full size"><img src="figures/fig-2.webp" width="621" height="230" alt="Pooled event-level F1 against decision threshold for windows of 0.92, 1.84 and 2.77 s; the 1.84 s window at threshold 0.95 is selected under both matching criteria" loading="lazy" decoding="async"></a>
+<figcaption><strong>Fig. 2.</strong> Selection of the CNN14 window length and decision threshold using calibration recordings. Pooled event-level F1 is shown for three window lengths (0.92, 1.84 and 2.77 s) under (a) a criterion accepting detection onsets between 1 s before the reference onset and 1 s after the reference offset and (b) 50% reciprocal overlap.</figcaption>
+</figure>
+
+<p>Continuous-detection performance was compared with published results and re-evaluated YAMNet detections, as summarised in <a class="xref" href="#table-2">Table 2</a>. For continuous detection across the 20 cows in the BovineTalk-2 evaluation, the detector achieved median precision of 0.74 (IQR 0.63–0.88), recall of 0.65 (0.53–0.74), and F1 of 0.67 (0.55–0.78) with the ±1 s onset criterion (TP = 2211, FP = 830, FN = 1341; micro-averaged precision 0.73, 95% CI 0.65–0.80; recall 0.62, 0.56–0.69; F1 0.67, 0.61–0.73; 41.8 false positives per hour). With 50% reciprocal overlap, the criterion of the published results, median precision, recall and F1 were 0.68 (IQR 0.54–0.86), 0.64 (0.44–0.71) and 0.61 (0.50–0.76) (TP = 1998, FP = 1043, FN = 1554; micro-averaged F1 0.61, 95% CI 0.54–0.67). When rescored using the same evaluation code, YAMNet achieved a median F1 of 0.64 (IQR 0.58–0.77). In the paired comparison using identical recordings from 19 cows, median F1 was 0.64 for YAMNet and 0.63 for CNN14. CNN14 showed lower median precision (0.74 versus 0.90) but higher median recall (0.65 versus 0.53) than YAMNet. The MFCC + Random Forest detector, calibrated in the same way (0.92-s window), matched more reference onsets than CNN14 (median F1 0.78 vs 0.67; higher for 16 of 20 cows; Wilcoxon p = 0.003) but delimited events less accurately: with 50% reciprocal overlap its median F1 was 0.54 vs 0.61 for CNN14 (CNN14 higher for 15 of 20 cows; p = 0.003), with 98.6 vs 52.6 false positives per hour (<a class="xref" href="#table-2">Table 2</a>). With the onset criterion, CNN14 recalled 0.72 (95% CI 0.66–0.77) of high-frequency calls (n = 243) and 0.56 (0.45–0.67) of low-frequency calls (n = 73); the MFCC + Random Forest detector recalled 0.82 and 0.25, respectively. Detected events covered 128 of the 1190 min of evaluation audio (10.8%), or 24.4% when a 2-s margin was added on each side of every event. Evaluated at their own calibrated thresholds, the 0.92-s window would have yielded a higher F1 on the evaluation recordings with the onset criterion (0.76) but a lower F1 with 50% reciprocal overlap (0.50), and the 2.77-s window a lower F1 under both criteria (0.44 and 0.29; Supplementary Table S2).</p>
+<figure class="table-figure" id="table-2">
+<figcaption><strong>Table 2</strong> Comparison of continuous cattle vocalization detection methods on the BovineTalk-2 dataset (precision, recall and F1-score are reported as median (interquartile range) across 20 cows. Values for <a class="cite-ay" href="#ref-5">Dragne et al. 2026</a> are as published (50% reciprocal overlap). For CNN14 and MFCC + Random Forest, window length and threshold were selected on separate calibration recordings for each matching criterion; YAMNet detections were re-scored with the same code as CNN14).</figcaption>
+<div class="table-scroll"><table><tr><th>Detection method</th><th>Precision (IQR)</th><th>Recall (IQR)</th><th>F1-score (IQR)</th></tr><tr><td>Spectrogram cross-correlation (<a class="cite-ay" href="#ref-5">Dragne et al., 2026</a>)</td><td>0.54 (0.43–0.71)</td><td>0.28 (0.20–0.44)</td><td>—</td></tr><tr><td>PCA-based eigensounds (<a class="cite-ay" href="#ref-5">Dragne et al., 2026</a>)</td><td>0.57 (0.45–0.75)</td><td>0.73 (0.52–0.92)</td><td>—</td></tr><tr><td>YAMNet embeddings (<a class="cite-ay" href="#ref-5">Dragne et al., 2026</a>)</td><td>0.88 (0.71–0.96)</td><td>0.59 (0.40–0.68)</td><td>—</td></tr><tr><td>Fine-tuned Wavegram-Logmel-CNN14 (present study), 50% reciprocal overlap</td><td>0.68 (0.54–0.86)</td><td>0.64 (0.44–0.71)</td><td>0.61 (0.50–0.76)</td></tr><tr><td>MFCC + Random Forest, 50% reciprocal overlap</td><td>0.50 (0.38–0.59)</td><td>0.56 (0.38–0.67)</td><td>0.54 (0.38–0.58)</td></tr><tr><td>YAMNet embeddings (re-evaluated), onset within ±1 s</td><td>0.90 (0.71–0.94)</td><td>0.56 (0.45–0.64)</td><td>0.64 (0.58–0.77)</td></tr><tr><td>Fine-tuned Wavegram-Logmel-CNN14 (present study), onset within ±1 s</td><td>0.74 (0.63–0.88)</td><td>0.65 (0.53–0.74)</td><td>0.67 (0.55–0.78)</td></tr><tr><td>MFCC + Random Forest, onset within ±1 s</td><td>0.88 (0.77–0.93)</td><td>0.75 (0.54–0.84)</td><td>0.78 (0.62–0.86)</td></tr></table></div>
+
+</figure>
+
+<h2 id="4-discussion">4. Discussion</h2>
+<p>In this study, we developed an ML-based model for cattle call detection in recordings of individually isolated cows, employing the Wavegram-Logmel-CNN architecture for binary classification. For segment-level classification, the model achieved a cross-validated accuracy of 0.97 and classified all 26 held-out clips correctly. In continuous recordings, event-level F1 was 0.67 with the onset criterion and 0.61 with 50% reciprocal overlap. The gap between these two results likely reflects the challenges inherent in continuous detection, where the fixed window size may not align well with calls of varying duration, and where overlapping sound events, such as other sounds occurring simultaneously with a vocalization create ambiguous segments that are absent from the pre-segmented classification task. An additional factor contributing to this difference is the mismatch in class prevalence. The curated classification dataset was approximately balanced between vocalizations and other sounds, whereas vocalizations represented relatively rare events in continuous farm recordings. Consequently, performance obtained on the balanced classification dataset should not be directly compared with continuous-detection performance, where the lower prevalence of vocalizations increases the relative impact of false-positive detections. These results are broadly consistent with a pattern observed across bioacoustics studies: classification of isolated sounds tends to perform well, while detection in naturalistic conditions proves more difficult and generalizability across populations remains a challenge. Our study complemented the approaches evaluated by Dragne et al. (<a class="cite-ay" href="#ref-5">2026</a>) through full supervised fine-tuning of Wavegram-Logmel-CNN14 for cattle-call detection. On identical recordings from 19 cows, CNN14 achieved higher median recall but lower median precision than the re-evaluated YAMNet detections, with similar median F1 scores. With 50% reciprocal overlap, CNN14 balanced median precision and recall (0.68 and 0.64) more evenly than the published methods, which favoured either precision (YAMNet, 0.88 and 0.59) or recall (eigensounds, 0.57 and 0.73). Previous studies have reported high classification performance in animal bioacoustics; however, direct numerical comparisons with the present results should be interpreted cautiously because of differences in task definition, class composition, datasets and evaluation protocols. Shorten and Hunter (<a class="cite-ay" href="#ref-22">2023</a>) reported 99.5% accuracy for distinguishing cow vocalizations from background noise, however, their segment-level classification setting differs from the event-level detection of vocalizations in continuous recordings evaluated in the present study. In farm-specific multi-class settings, Ntalampiras et al. (<a class="cite-ay" href="#ref-16">2023</a>) found that deep learning (YAMNet, 98.1%) substantially outperformed a Random Forest approach (75%) for classifying goat farm sounds. However, differences in species, class structure, and evaluation protocols preclude direct numerical comparison. These studies therefore provide methodological context rather than direct performance benchmarks. Within the present dataset, an MFCC + Random Forest baseline classified isolated clips as accurately as CNN14 and matched more call onsets in continuous recordings, but produced poorly delimited events and recalled only a quarter of low-frequency calls. The advantage of CNN14 therefore lies in the temporal precision of detected events and in more balanced performance across call types, rather than in clip classification, which was nearly saturated for both models. Sun et al. (<a class="cite-ay" href="#ref-28">2022</a>) achieved over 90% accuracy classifying animal sounds in rainforest environments with limited training data with high classification performance in a different acoustic setting and employed data augmentation, further limiting direct comparison with our results. Importantly, Avicena et al. (<a class="cite-ay" href="#ref-1">2025</a>) demonstrated that CNN performance on elephant vocalizations dropped from 98.5% to 67.9% when tested on a different population, a finding directly relevant to our study, as our model was trained and tested on recordings from a single farm. Detection F1 varied considerably between cows (IQR 0.55–0.78 with the onset criterion). Because all 20 cows contributed training calls (taken outside the evaluation files), performance on previously unseen animals was not assessed. Several limitations should be acknowledged. The dataset comprised only 71 cow calls and 64 environmental sounds recorded at one facility with one breed under one housing system, which constrains generalizability. While stratified k-fold cross-validation mitigates overfitting, it cannot compensate for limited acoustic diversity. We also did not conduct a systematic error analysis to identify which environmental sounds were most frequently confused with cow calls; such an analysis could reveal whether specific sound types (e.g., metal clanging with spectral properties like vocalizations) disproportionately drive misclassification and would inform targeted model improvements. Low-frequency calls were under-represented among the training clips (4 of 71) and were detected less reliably than high-frequency calls (recall 0.56 vs 0.72), so call-type proportions estimated from detections would be biased towards high-frequency calls. Despite these limitations, the results demonstrate the feasibility of using deep learning to detect cattle calls in continuous recordings of isolated cows. At the selected operating point, detected events covered 10.8% of the recording time, while about 38% of reference calls were missed (onset criterion). These findings support its potential use as a practical pre-annotation filter, substantially reducing the amount of audio requiring manual inspection while retaining human verification of detected events. Future work should prioritize expanding the dataset to include multiple farms, breeds and housing systems to assess cross-context robustness and should explore whether data augmentation or domain adaptation techniques can compensate for limited training data. Ultimately, a sufficiently robust detection model could be integrated into automated welfare monitoring pipelines, enabling continuous tracking of vocal indicators linked to affective states such as distress, isolation, or pain (<a class="cite-ay" href="#ref-30">Watts and Stookey, 2000</a>, <a class="cite-ay" href="#ref-7">Gavojdian et al., 2024</a>). By flagging candidate cow vocalizations in long recordings, the tool could reduce manual annotation effort and support estimates of vocalization rate (calls per animal per hour) where caller identity is known. With additional annotation of environmental sounds and HFC/LFC classification, as developed by Gavojdian et al. (<a class="cite-ay" href="#ref-7">2024</a>), it could also help investigate whether HFC rates or proportions differ between periods with and without tractor noise, human voices or other farm sounds. Synchronizing these annotations with heart-rate recordings could further support studies of associations between acoustic disturbances and physiological responses. These applications would require validation, as the current detector does not identify specific noise sources or distinguish call types. At the selected operating point, approximately 38% of annotated calls were missed and 27% of detected events were false positives (onset criterion). Such errors could underestimate or inflate vocalization rates and distort comparisons, particularly if noise affects the detectability of different call types. Human annotation of detections and checks of unflagged audio therefore remain necessary before drawing behavioural conclusions.</p>
+<h2 id="5-conclusion">5. Conclusion</h2>
+<p>The present study demonstrates the feasibility of using a deep learning-based approach for the automated identification of dairy cow vocalizations. The fully fine-tuned Wavegram-Logmel-CNN14 achieved 0.97 cross-validated accuracy and classified all 26 held-out clips correctly. On 19.8 h of publicly annotated recordings from 20 cows, with window length and threshold selected on separate recordings, it detected calls with an event-level F1 of 0.67 (onset within ±1 s) or 0.61 (50% reciprocal overlap), with a more balanced precision–recall trade-off than previously published methods on the same recordings. Detected events covered about 11% of the recording time. The outcomes of this study have practical applications in welfare research, enhancing detection of vocalizations in bioacoustics studies. Using it could reduce the time required for annotating vocalization datasets, enhancing efficiency in sound data processing.</p>
+<h2 id="credit-authorship-contribution-statement">CRediT authorship contribution statement</h2>
+<p><strong>Madalina Mincu-Iorga:</strong> Writing – original draft, Visualization, Software, Investigation, Data curation. <strong>Dinu Gavojdian:</strong> Writing – review &amp; editing, Resources, Methodology, Investigation. <strong>Anna Zamansky:</strong> Writing – review &amp; editing, Validation, Resources. <strong>Teddy Lazebnik:</strong> Writing – review &amp; editing, Software, Methodology, Formal analysis, Conceptualization.</p>
+<h2 id="funding">Funding</h2>
+<p>This work was supported by a grant from the Ministry of Research, Innovation, and Digitization, CNCS/CCCDI-UEFISCDI, project number PN-IV-P8–8.1-PRE-HE-ORG-2025–0265, within PNCDI IV.</p>
+<h2 id="declaration-of-competing-interest">Declaration of Competing Interest</h2>
+<p>The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.</p>
+<h2 id="acknowledgements">Acknowledgements</h2>
+<p>An earlier version of this work was presented as a poster at the 58th Congress of the International Society for Applied Ethology (ISAE 2025), themed “A good life for all animals”, held in Utrecht, the Netherlands, on 4–8 August 2025. The corresponding abstract, entitled “AI approaches for detection and removal of environmental sounds in audio recordings to enhance automated annotation and extraction of cattle vocal parameters”, was published in the congress proceedings (page 400). We thank COST Action EU-LI-PHE (CA22112) for supporting the initial data analysis for this study through a Virtual Mobility Grant (reference: E-COST-GRANT-CA22112–4e1f11b5).</p>
+<h2 id="appendix-a-supporting-information">Appendix A. Supporting information</h2>
+<p>Supplementary data associated with this article can be found in the online version at doi:10.1016/j.applanim.2026.107280.</p>
+<section id="article-notes" class="paper-notes" data-pagefind-ignore><h2>Article notes</h2><dl><div><dt>Publication history</dt><dd>Received 15 April 2026 · Accepted 21 December 2026 · Published 22 December 2026</dd></div><div><dt>Keywords</dt><dd><ul class="kw-list"><li>Animal bioacoustics</li><li>Convolutional neural network classifier</li><li>Cow calls</li><li>Machine learning</li><li>Sounds binary classification</li></ul></dd></div><div><dt>Funding</dt><dd>This work was supported by a grant from the Ministry of Research, Innovation, and Digitization, CNCS/CCCDI-UEFISCDI, project number PN-IV-P8–8.1-PRE-HE-ORG-2025–0265, within PNCDI IV.</dd></div><div><dt>Competing interests</dt><dd>The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.</dd></div><div><dt>Data availability</dt><dd>The cow recordings used in this study are publicly available (Gavojdian et al., 2024; https://gitlab.com/is-annazam/bovinetalk). Continuous detection was evaluated on the publicly available BovineTalk-2 reference annotations released with Dragne et al. (2026).</dd></div><div><dt>Abbreviations</dt><dd><ul class="abbr-list"><li><abbr>CNN</abbr> convolutional neural network</li><li><abbr>HFC</abbr> high-frequency call</li><li><abbr>IQR</abbr> interquartile range</li><li><abbr>LFC</abbr> low-frequency call</li><li><abbr>MCC</abbr> Matthews correlation coefficient</li><li><abbr>MFCC</abbr> mel-frequency cepstral coefficients</li></ul></dd></div></dl></section>
+<h2 id="references">References</h2>
+<ul class="paper-refs" data-pagefind-ignore>
+<li id="ref-1">Avicena, N.R., Loo, Y.Y., Maul, T., Thong, N., Wong, C.C.T., de Silva, S., Saaban, S., Wong, E.P., 2025. Living with elephants: deep learning models performance in examining Asian elephant (Elephas maximus) sounds from Sri Lanka and Malaysia with considerations for application, 111272 Biol. Conserv. 309, 111272. <a href="https://doi.org/10.1016/j.biocon.2025.111272" target="_blank" rel="noopener">doi:10.1016/j.biocon.2025.111272</a></li>
+<li id="ref-2">Bermant, P.C., Bronstein, M.M., Wood, R.J., Gero, S., Gruber, D.F., 2019. Deep machine learning techniques for the detection and classification of sperm whale bioacoustics. Sci. Rep. 9 (1), 12588. <a href="https://doi.org/10.1038/s41598-019-48909-4" target="_blank" rel="noopener">doi:10.1038/s41598-019-48909-4</a></li>
+<li id="ref-3">Bianco, M.J., Gerstoft, P., Traer, J., Ozanich, E., Roch, M.A., Gannot, S., Deledalle, C.A., 2019. Machine learning in acoustics: theory and applications. J. Acoust. Soc. Am. 146 (5), 3590–3628. <a href="https://doi.org/10.1121/1.5133944" target="_blank" rel="noopener">doi:10.1121/1.5133944</a></li>
+<li id="ref-4">Bravo Sanchez, F.J., Hossain, M.R., English, N.B., Moore, S.T., 2021. Bioacoustic classification of avian calls from raw sound waveforms with an open-source deep learning architecture, 15733 Sci. Rep. 11 (1), 15733. <a href="https://doi.org/10.1038/s41598-021-95076-6" target="_blank" rel="noopener">doi:10.1038/s41598-021-95076-6</a></li>
+<li id="ref-5">Dragne, L.-S., Mincu-Iorga, M., Gavojdian, D., Dascalu, S.-T., Tudose, D.-S., Posea, V.-V., Olteanu, A.-C., 2026. Assessment of spectrogram correlation, eigensounds, and YAMNet embeddings in detecting cattle vocalizations, 111823 Comput. Electron. Agric. 248, 111823. <a href="https://doi.org/10.1016/j.compag.2026.111823" target="_blank" rel="noopener">doi:10.1016/j.compag.2026.111823</a></li>
+<li id="ref-6">Ganchev, T., 2017. Computational bioacoustics: biodiversity monitoring and assessment (Vol. 4). Walter de Gruyter GmbH &amp; Co KG.</li>
+<li id="ref-7">Gavojdian, D., Mincu, M., Lazebnik, T., Oren, A., Nicolae, I., Zamansky, A., 2024. BovineTalk: machine learning for vocalization analysis of dairy cattle under the negative affective state of isolation, 1357109 Front. Vet. Sci. 11, 1357109. <a href="https://doi.org/10.3389/fvets.2024.1357109" target="_blank" rel="noopener">doi:10.3389/fvets.2024.1357109</a></li>
+<li id="ref-8">Hage, S.R., 2010. Neuronal networks involved in the generation of vocalization. In: in: Handbook of Behavioral Neuroscience, 19. Elsevier, pp. 339–349. <a href="https://doi.org/10.1016/B978-0-12-374593-4.00032-2" target="_blank" rel="noopener">doi:10.1016/B978-0-12-374593-4.00032-2</a></li>
+<li id="ref-9">Khalighifar, A., Jiménez-García, D., Campbell, L.P., Ahadji-Dabla, K.M., Aboagye-Antwi, F., Ibarra-Juárez, L.A., Peterson, A.T., 2022. Application of deep learning to community-science-based mosquito monitoring and detection of novel species. J. Med. Entomol. 59 (1), 355–362. <a href="https://doi.org/10.1093/jme/tjab161" target="_blank" rel="noopener">doi:10.1093/jme/tjab161</a></li>
+<li id="ref-10">Knight, E.C., Hannah, K.C., Foley, G.J., Scott, C.D., Brigham, R.M., Bayne, E., 2017. Recommendations for acoustic recognizer performance assessment with application to five common automated signal recognition programs. ACE 12 (2), 14. <a href="https://doi.org/10.5751/ACE-01114-120214" target="_blank" rel="noopener">doi:10.5751/ACE-01114-120214</a></li>
+<li id="ref-11">Kong, Q., Cao, Y., Iqbal, T., Wang, Y., Wang, W., Plumbley, M.D., 2020. PANNs: Large-scale pretrained audio neural networks for audio pattern recognition. IEEE/ACM Trans. Audio Speech Lang. Process. 28, 2880–2894. <a href="https://doi.org/10.1109/TASLP.2020.3030497" target="_blank" rel="noopener">doi:10.1109/TASLP.2020.3030497</a></li>
+<li id="ref-12">Laidre, M.E., Johnstone, R.A., 2013. Animal signals. Curr. Biol. 23 (18), R829–R833.</li>
+<li id="ref-13">Mac Aodha, O., Gibb, R., Barlow, K.E., Browning, E., Firman, M., Freeman, R., Harder, B., Kinsey, L., Mead, G.R., Newson, S.E., Pandourski, I., 2018. Bat detective—Deep learning tools for bat acoustic signal detection. PLoS. Comput. Biol. 14 (3), 1005995. <a href="https://doi.org/10.1371/journal.pcbi.1005995" target="_blank" rel="noopener">doi:10.1371/journal.pcbi.1005995</a></li>
+<li id="ref-14">Madhusudhana, S., Shiu, Y., Klinck, H., Fleishman, E., Liu, X., Nosal, E.M., Helble, T., Cholewiak, D., Gillespie, D., Širović, A., Roch, M.A., 2020. Temporal context improves automatic recognition of call sequences in soundscape data, 2442 J. Acoust. Soc. Am. 148 (4_ement), 2442. <a href="https://doi.org/10.1121/1.5146737" target="_blank" rel="noopener">doi:10.1121/1.5146737</a></li>
+<li id="ref-15">Marchal, J., Fabianek, F., Aubry, Y., 2022. Software performance for the automated identification of bird vocalisations: the case of two closely related species. Bioacoustics 31 (4), 397–413. <a href="https://doi.org/10.1080/09524622.2021.1945952" target="_blank" rel="noopener">doi:10.1080/09524622.2021.1945952</a></li>
+<li id="ref-16">Ntalampiras, S., Ludovico, L.A., Presti, G., Vena, M.V., Fantini, D., Ogel, T., Celozzi, S., Battini, M., Mattiello, S., 2023. An integrated system for the acoustic monitoring of goat farms, 102043 Ecol. Inform. 75, 102043. <a href="https://doi.org/10.1016/j.ecoinf.2023.102043" target="_blank" rel="noopener">doi:10.1016/j.ecoinf.2023.102043</a></li>
+<li id="ref-17">Penar, W., Magiera, A., Klocek, C., 2020. Applications of bioacoustics in animal ecology, 100847 Ecol. Complex. 43, 100847. <a href="https://doi.org/10.1016/j.ecocom.2020.100847" target="_blank" rel="noopener">doi:10.1016/j.ecocom.2020.100847</a></li>
+<li id="ref-18">Porges, S.W., Lewis, G.F., 2010. The polyvagal hypothesis: common mechanisms mediating autonomic regulation, vocalizations and listening. In: Handbook of Behavioral Neuroscience, 19. Elsevier, pp. 255–264. <a href="https://doi.org/10.1016/B978-0-12-374593-4.00025-5" target="_blank" rel="noopener">doi:10.1016/B978-0-12-374593-4.00025-5</a></li>
+<li id="ref-19">Prince, P., Hill, A., Piña Covarrubias, E., Doncaster, P., Snaddon, J.L., Rogers, A., 2019. Deploying acoustic detection algorithms on low-cost, open-source acoustic sensors for environmental monitoring. Sensors 19 (3), 553. <a href="https://doi.org/10.3390/s19030553" target="_blank" rel="noopener">doi:10.3390/s19030553</a></li>
+<li id="ref-20">Priyadarshani, N., Marsland, S., Castro, I., 2018. Automated birdsong recognition in complex acoustic environments: a review. J. Avian Biol. 49 (5), jav-01447. <a href="https://doi.org/10.1111/jav.01447" target="_blank" rel="noopener">doi:10.1111/jav.01447</a></li>
+<li id="ref-21">Shiu, Y., Palmer, K.J., Roch, M.A., Fleishman, E., Liu, X., Nosal, E.M., Helble, T., Cholewiak, D., Gillespie, D., Klinck, H., 2020. Deep neural networks for automated detection of marine mammal species. Sci. Rep. 10 (1), 607. <a href="https://doi.org/10.1038/s41598-020-57549-y" target="_blank" rel="noopener">doi:10.1038/s41598-020-57549-y</a></li>
+<li id="ref-22">Shorten, P.R., Hunter, L.B., 2023. Acoustic sensors for automated detection of cow vocalization duration and type, 107760 Comput. Electron. Agric. 208, 107760. <a href="https://doi.org/10.1016/j.compag.2023.107760" target="_blank" rel="noopener">doi:10.1016/j.compag.2023.107760</a></li>
+<li id="ref-23">Steinfath, E., Palacios-Munoz, A., Rottschäfer, J.R., Yuezak, D., Clemens, J., 2021. Fast and accurate annotation of acoustic signals with deep neural networks. Elife 10, 68837. <a href="https://doi.org/10.7554/eLife.68837" target="_blank" rel="noopener">doi:10.7554/eLife.68837</a></li>
+<li id="ref-24">Stevens, M., 2013. Sensory ecology, behaviour, and evolution. Oxford University Press.</li>
+<li id="ref-25">Stöter, F.R., Liutkus, A., Ito, N., 2018. The 2018 signal separation evaluation campaign. International Conference on Latent Variable Analysis and Signal Separation. Springer International Publishing, pp. 293–305.</li>
+<li id="ref-26">Stowell, D., 2022. Computational bioacoustics with deep learning: a review and roadmap. PeerJ 10, 13152. <a href="https://doi.org/10.7717/peerj.13152" target="_blank" rel="noopener">doi:10.7717/peerj.13152</a></li>
+<li id="ref-27">Stowell, D., Wood, M.D., Pamuła, H., Stylianou, Y., Glotin, H., 2019. Automatic acoustic detection of birds through deep learning: the first bird audio detection challenge. Methods Ecol. Evol. 10 (3), 368–380. <a href="https://doi.org/10.1111/2041-210X.13103" target="_blank" rel="noopener">doi:10.1111/2041-210X.13103</a></li>
+<li id="ref-28">Sun, Y., Maeda, T.M., Solís-Lemus, C., Pimentel-Alarcón, D., Buřivalová, Z., 2022. Classification of animal sounds in a hyperdiverse rainforest using convolutional neural networks with data augmentation. Ecol. Indic. 145, 109621. <a href="https://doi.org/10.1016/j.ecolind.2022.109621" target="_blank" rel="noopener">doi:10.1016/j.ecolind.2022.109621</a></li>
+<li id="ref-29">Tullo, E., Fontana, I., Guarino, M., 2013. Precision livestock farming: an overview of image and sound labelling. Precision 13, 30–38.</li>
+<li id="ref-30">Watts, J.M., Stookey, J.M., 2000. Vocal behaviour in cattle: the animal's commentary on its biological processes and welfare. Appl. Anim. Behav. Sci. 67 (1-2), 15–33. <a href="https://doi.org/10.1016/S0168-1591%2899%2900108-2" target="_blank" rel="noopener">doi:10.1016/S0168-1591(99)00108-2</a></li>
+<li id="ref-31">Zhang, L., Wang, D., Bao, C., Wang, Y., Xu, K., 2019. Large-scale whale-call classification by transfer learning on multi-scale waveforms and time-frequency features. Appl. Sci. 9 (5), 1020. <a href="https://doi.org/10.3390/app9051020" target="_blank" rel="noopener">doi:10.3390/app9051020</a></li>
+</ul>
+</div>
+        
+        <p class="paper-source" data-pagefind-ignore><i class="ri-information-line" aria-hidden="true"></i> This page reproduces the article Mincu-Iorga et al. (2026), <em>Applied Animal Behaviour Science</em>, <a href="https://doi.org/10.1016/j.applanim.2026.107280" target="_blank" rel="noopener">doi:10.1016/j.applanim.2026.107280</a>, with the permission of the publisher. Text, tables and figures were extracted from the PDF and the layout adapted for the web; the PDF is the version of record.</p>
+      </article>
+    </div>
+
+    <section class="paper-related" aria-labelledby="related-title"><div class="paper-wrap"><h2 id="related-title">Related research</h2><div class="related-grid"><a class="related-card related-project" href="/projects/animal-wellness-ai/"><img src="/img/projects/project6.webp" alt="" loading="lazy" decoding="async"><span class="related-kind"><i class="ri-flask-line" aria-hidden="true"></i>Research project</span><strong>Understanding Animals&#x27; Behavior and Improving Their Wellness using AI</strong><span class="related-text">Analyzing behavioral and sensorial data to derive insights into animal health and welfare.</span></a><a class="related-card" href="/publications/bovinetalk-machine-learning-vocalization-analysis-dairy-cattle/"><span class="related-kind"><i class="ri-article-line" aria-hidden="true"></i>Paper · 2024</span><strong>BovineTalk: machine learning for vocalization analysis of dairy cattle under the negative affective state of isolation</strong><span class="related-text">Frontiers in Veterinary Science</span></a><a class="related-card" href="/publications/machine-learning-approaches-predict-detect-early-onset/"><span class="related-kind"><i class="ri-article-line" aria-hidden="true"></i>Paper · 2023</span><strong>Machine learning approaches to predict and detect early-onset of digital dermatitis in dairy cows using sensor data</strong><span class="related-text">Animal Behavior and Welfare</span></a></div><p class="related-more"><a href="/publications.html">All publications</a></p></div></section>
+  </main>
+
+  <dialog id="cite-dialog" class="paper-dialog" aria-labelledby="cite-title">
+    <div class="dialog-head">
+      <h2 id="cite-title">Cite this paper</h2>
+      <button type="button" class="dialog-close" aria-label="Close"><i class="ri-close-line" aria-hidden="true"></i></button>
+    </div>
+    <p class="dialog-label">APA</p>
+    <pre class="cite-box" id="cite-apa">Mincu-Iorga, M., Gavojdian, D., Zamansky, A., &amp; Lazebnik, T. (2026). Automated detection of cow calls in recordings made during social isolation. Applied Animal Behaviour Science, 307, 107280. https://doi.org/10.1016/j.applanim.2026.107280</pre>
+    <button type="button" class="paper-btn" data-copy="cite-apa"><i class="ri-file-copy-line" aria-hidden="true"></i><span>Copy APA</span></button>
+    <p class="dialog-label">BibTeX</p>
+    <pre class="cite-box" id="cite-bib">@article{mincuiorga2026automated,
+  title = {Automated detection of cow calls in recordings made during social isolation},
+  author = {Mincu-Iorga, Madalina and Gavojdian, Dinu and Zamansky, Anna and Lazebnik, Teddy},
+  journal = {Applied Animal Behaviour Science},
+  volume = {307},
+  pages = {107280},
+  year = {2026},
+  doi = {10.1016/j.applanim.2026.107280}
+}</pre>
+    <button type="button" class="paper-btn" data-copy="cite-bib"><i class="ri-file-copy-line" aria-hidden="true"></i><span>Copy BibTeX</span></button>
+  </dialog>
+
+      <!-- Footer -->
+      <footer class="bg-gray-900 text-white py-12 mt-20">
+         <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-8">
+            <div>
+               <img loading="lazy" decoding="async" src="/img/LOGO_Blue.svg" alt="Applied Computational Mathematics Laboratory footer logo" width="100" height="72"/>
+               <p class="text-gray-400 mb-4">Advancing computational mathematics through real-world problem solving.</p>
+            </div>
+            <div>
+               <h2 class="font-semibold mb-3">Courses</h2>
+               <ul class="space-y-2 text-gray-400">
+                  <li><a href="/rl-course/" class="hover:text-white">Reinforcement Learning</a></li>
+                  <li><a href="/epidemic-modeling/" class="hover:text-white">Epidemic Modeling</a></li>
+                  <li><a href="/symbolic-laws/" class="hover:text-white">Symbolic Physical Laws Discovery</a></li>
+                  <li><a href="/non-observed-economy/" class="hover:text-white">Non-Observed Economy</a></li>
+               </ul>
+            </div>
+            <div>
+               <h2 class="font-semibold mb-3">Resources</h2>
+               <ul class="space-y-2 text-gray-400">
+                  <li><a href="/publications.html" class="hover:text-white">Publications</a></li>
+                  <li><a href="/tools.html" class="hover:text-white">Tools</a></li>
+                  <li><a href="/media.html" class="hover:text-white">Media</a></li>
+                  <li><a href="/videos.html" class="hover:text-white">Videos</a></li>
+               </ul>
+            </div>
+            <div>
+               <h2 class="font-semibold mb-3">Contact Info</h2>
+               <p class="text-gray-400">Department of Information Systems,<br>University of Haifa<br>Department of Computing,<br>Jönköping University<br>Lazebnik.teddy (at) gmail.com<br></p>
+            </div>
+         </div>
+         <div class="text-center text-gray-500 text-sm mt-10 border-t border-gray-800 pt-6">
+            © 2025-<script>document.write(new Date().getFullYear())</script> Applied Computational Mathematics Laboratory. All rights reserved to <a href="https://teddylazebnik.com">Teddy Lazebnik</a>.
+         </div>
+      </footer>
+      <script src="/js/videos.js"></script>
+      <script src="/js/paper-page.js" defer></script>
+      <script>
+        (function () {
+          // menu and navbar (js/main.js expects to sit at the site root)
+          var btn = document.getElementById('menu-btn'), menu = document.getElementById('mobile-menu'), nav = document.getElementById('navbar');
+          btn.addEventListener('click', function () { menu.classList.toggle('max-h-0'); menu.classList.toggle('max-h-screen'); });
+          var onScroll = function () { nav.classList.toggle('nav-scrolled', window.scrollY > 10); };
+          window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+          // cite dialog + copy buttons
+          var dialog = document.getElementById('cite-dialog');
+          document.querySelectorAll('[data-dialog]').forEach(function (b) {
+            b.addEventListener('click', function () { if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', ''); });
+          });
+          dialog.querySelector('.dialog-close').addEventListener('click', function () { dialog.close(); });
+          dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+          function flash(button, text) {
+            var label = button.querySelector('span'), old = label.textContent;
+            label.textContent = text; setTimeout(function () { label.textContent = old; }, 1600);
+          }
+          document.querySelectorAll('[data-copy]').forEach(function (b) {
+            b.addEventListener('click', function () {
+              var text = document.getElementById(b.getAttribute('data-copy')).textContent;
+              navigator.clipboard.writeText(text).then(function () { flash(b, 'Copied'); });
+            });
+          });
+          document.getElementById('share-btn').addEventListener('click', function () {
+            var b = this, data = { title: document.title, url: location.href.split('#')[0] };
+            if (navigator.share) { navigator.share(data).catch(function () {}); }
+            else { navigator.clipboard.writeText(data.url).then(function () { flash(b, 'Link copied'); }); }
+          });
+
+          // highlight the section being read in "On this page"
+          var links = {};
+          document.querySelectorAll('.paper-toc a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+          var heads = Array.prototype.filter.call(document.querySelectorAll('#full-text h2[id], #full-text h3[id], #full-text section[id]'), function (h) { return links[h.id]; });
+          if ('IntersectionObserver' in window && heads.length) {
+            var current = null;
+            var io = new IntersectionObserver(function (entries) {
+              entries.forEach(function (e) {
+                if (e.isIntersecting) {
+                  if (current) current.classList.remove('is-active');
+                  current = links[e.target.id]; current.classList.add('is-active');
+                }
+              });
+            }, { rootMargin: '-90px 0px -70% 0px' });
+            heads.forEach(function (h) { io.observe(h); });
+          }
+        })();
+      </script>
+   </body>
+</html>
